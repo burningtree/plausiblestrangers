@@ -11,6 +11,7 @@ label: "14260532 Records DK"
 upc: "882068240303"
 storeDate: "2026-11-24"
 spotify: "https://open.spotify.com/album/7MTI0WMt6gMM36xFabhafo"
+appleMusic: "https://music.apple.com/us/album/make-room-single/6840333530"
 deezer: "https://www.deezer.com/album/1157733511"
 hyperfollow: "https://distrokid.com/hyperfollow/plausiblestrangers/make-room"
 ---

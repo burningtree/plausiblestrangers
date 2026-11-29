@@ -1,29 +1,36 @@
 ---
 title: "Plausible Strangers, launched"
 date: 2026-11-23
-summary: "A new electronic music project, and a small corner of the internet for it: six records, sixty-odd songs, and every accident we decided to keep."
+summary: "The red light is on. House, techno and electroclash, made with a machine, and one rule: if it makes us dance, it stays."
 ---
-Hello. We're Plausible Strangers, an electronic music experiment. The machines
-make the sounds and help with the words; we bring the ideas, give the
-instructions, and decide which accidents deserve to exist. There's no band photo, because there's no band.
+Someone has just switched on the red light. The concrete is still wet, the fire
+in the barrel is only starting to catch, and the first people are coming up the
+forest road. The speakers hum for a moment. Then the bass comes in, and we're
+open.
 
-In about a week we made a lot of music: house, techno, electroclash, misplaced
-instruments, a baroque harpsichord that took acid, and occasionally just noise.
-Six records came out of it so far, starting with our first album,
-[I Am Your Bug](/records/i-am-your-bug/), and a second one,
-[Probably](/records/probably/), that's still deciding what it wants to be.
+We're Plausible Strangers. We never learned to play, so a machine plays for us.
+It's AI: it makes the sounds and the voices, and often helps with the words. We
+tell it what we hear in our heads, and listen to what comes back. If it makes us
+dance, it stays.
 
-This website is where all of it lives now, not only on Suno:
+We'll be making music to dance to: house, techno and electroclash, chasing the
+sounds we've always loved. Expect deep bass, strange voices and melodies that
+follow you home. Now and then something classical will wander in, like a baroque
+harpsichord that took acid and won't leave the dancefloor. Some nights will be
+noisier than others.
 
-- every record, with the 3D sleeves and the vinyl inside,
-- a [library](/library/) of every song, including the ones that never made it
-  onto a record,
+This website is where the party is. Come in and look around. You'll find:
+
+- our [records](/#records), with sleeves you can turn over and vinyl inside,
+- a [library](/library/) of all our songs, even the ones that aren't on a record,
 - the lyrics, lighting up as they're sung (more or less),
-- the instructions we gave the machine, word for word,
-- and a picture of what each song actually sounds like.
+- the prompts that started the songs,
+- a picture of what each song sounds like,
+- and [free music](/about/#free): almost all of it is yours to share, sample and
+  remix.
 
-No cookies, no analytics, no algorithm choosing what you hear next. Just files
-on a server. Press <kbd>v</kbd> while something plays if you want to watch it,
-or <kbd>⌘K</kbd> to find anything.
+Nobody's watching the door. There are no cookies or analytics here, and no
+algorithm picks the next song. Press <kbd>v</kbd> while something's playing to
+watch the music, or <kbd>⌘K</kbd> to find a song.
 
-More soon. Probably.
+Stay as long as you like. The first bus doesn't leave until morning.

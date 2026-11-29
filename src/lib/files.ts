@@ -1,4 +1,4 @@
-// Downloads that live on their own server (public.plausiblestrangers.com), not in
+// Downloads that live on their own server (s.plausiblestrangers.com), not in
 // the site: MP3s and FLACs of the songs, and the stems. src/data/files.json lists
 // them with their sizes (scripts/files.mjs), so the site knows what exists even
 // when it is built without them. While developing they come from the local
@@ -6,7 +6,7 @@
 import sizes from '../data/files.json';
 
 export const FILES_URL: string =
-  import.meta.env.PUBLIC_FILES_URL ?? (import.meta.env.DEV ? '/_files' : 'https://public.plausiblestrangers.com');
+  import.meta.env.PUBLIC_FILES_URL ?? (import.meta.env.DEV ? '/_files' : 'https://s.plausiblestrangers.com');
 
 const manifest = sizes as Record<string, number>;
 export const fileSize = (path: string): number | undefined => manifest[path];

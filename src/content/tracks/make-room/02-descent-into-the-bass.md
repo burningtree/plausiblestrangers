@@ -15,5 +15,6 @@ style: |-
   Experimental global bass and hip-hop, South Asian rhythms, Middle Eastern melodies, dancehall swing, heavy sub-bass, metallic percussion, glitchy breaks, hypnotic synth hooks, fierce female rap
 isrc: "QTAFD2675554"
 spotify: "https://open.spotify.com/track/3O8EoLsbVGUgcCvnd88gBd"
+appleMusic: "https://music.apple.com/us/album/make-room-single/6840333530?i=6840333532"
 deezer: "https://www.deezer.com/track/4444905761"
 ---

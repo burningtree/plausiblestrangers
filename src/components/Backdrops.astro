@@ -1,0 +1,131 @@
+---
+// The wide pictures behind the about page's title. They crossfade by
+// themselves, and a row of thin lines switches between them: the current line
+// fills up until the next picture comes. Goes inside .about-hero, which places
+// the title on top. Only the first picture loads with the page; each of the
+// others is fetched shortly before it's needed. Styles: global.css, ".about-hero".
+import Icon from './Icon.astro';
+import { blurStyle } from '../lib/catalog';
+
+const DIR = '/art/about/backdrops';
+// `focus`: the part that stays in view when the picture is cropped
+// (mostly sideways, on phones; lake is taller, so it's cropped on big screens too)
+const pictures = [
+  { name: 'rave', focus: '60% 50%', label: 'a crowd and a DJ in a concrete ruin, from above', height: 667 },
+  { name: 'quarry', focus: '95% 60%', label: 'dancing by a bunker at the edge of a quarry', height: 667 },
+  { name: 'lake', focus: '92% 55%', label: 'a red-lit stage in a misty forest by a lake', height: 1125 },
+  { name: 'ruins', focus: '78% 50%', label: 'the concrete ruin among yellow trees, from far above', height: 667 },
+  { name: 'valley', focus: '86% 60%', label: 'people sitting around a red-lit stage at sunset', height: 667 },
+];
+const sizes = 'max(100vw, 48rem)';
+---
+
+{
+  pictures.map(({ name, focus, height }, i) => {
+    const src = `${DIR}/${name}.webp`;
+    const srcset = `${DIR}/${name}-1200.webp 1200w, ${src} 2000w`;
+    const load = i === 0 ? { src, srcset, fetchpriority: 'high' as const } : { 'data-src': src, 'data-srcset': srcset };
+    return (
+      <img
+        class:list={['about-hero-img', { 'is-on': i === 0 }]}
+        data-backdrop
+        sizes={sizes}
+        {...load}
+        width="2000"
+        height={height}
+        alt=""
+        style={`object-position:${focus};${i === 0 ? (blurStyle(src) ?? '') : ''}`}
+      />
+    );
+  })
+}
+<div class="about-hero-row">
+  <slot />
+  <div class="backdrop-nav" role="group" aria-label="background picture" data-backdrop-nav hidden>
+    {
+      pictures.map(({ label }, i) => (
+        <button
+          type="button"
+          class="backdrop-dot"
+          data-backdrop-go
+          aria-label={`picture ${i + 1} of ${pictures.length}: ${label}`}
+          aria-current={i === 0 ? 'true' : undefined}
+        >
+          <span />
+        </button>
+      ))
+    }
+    <button type="button" class="backdrop-toggle" data-backdrop-toggle aria-label="pause changing pictures">
+      <Icon name="pause-solid" class="when-playing" />
+      <Icon name="play-solid" class="when-paused" />
+    </button>
+  </div>
+</div>
+
+<script>
+  function init() {
+    const hero = document.querySelector<HTMLElement>('.about-hero');
+    const nav = hero?.querySelector<HTMLElement>('[data-backdrop-nav]');
+    if (!hero || !nav || hero.dataset.ready) return;
+    hero.dataset.ready = 'true';
+    const pics = [...hero.querySelectorAll<HTMLImageElement>('[data-backdrop]')];
+    const dots = [...nav.querySelectorAll<HTMLButtonElement>('[data-backdrop-go]')];
+    const toggle = nav.querySelector<HTMLButtonElement>('[data-backdrop-toggle]')!;
+    let current = 0;
+    let wanted = 0; // the last one asked for: a slower, older request must not win
+
+    // starts the download if it hasn't started; resolves once it can be painted
+    const load = (i: number) => {
+      const img = pics[i];
+      if (img.dataset.src) {
+        img.srcset = img.dataset.srcset!;
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+      return img.decode();
+    };
+    const setPlaying = (on: boolean) => {
+      nav.classList.toggle('is-playing', on);
+      toggle.setAttribute('aria-label', on ? 'pause changing pictures' : 'change pictures automatically');
+    };
+    const show = async (i: number) => {
+      wanted = i;
+      try {
+        await load(i);
+      } catch {
+        if (wanted === i) setPlaying(false); // it didn't load: stay on this one
+        return;
+      }
+      if (wanted !== i || !hero.isConnected) return;
+      pics.forEach((p, n) => p.classList.toggle('is-on', n === i));
+      dots.forEach((d, n) => (n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      current = i;
+    };
+    const next = () => (current + 1) % pics.length;
+
+    // the current line filling up is the timer, so pausing the line (button,
+    // pointer, focus, scrolled away: see the CSS) pauses everything
+    nav.addEventListener('animationstart', () => {
+      setTimeout(() => nav.classList.contains('is-playing') && load(next()).catch(() => {}), 3000);
+    });
+    nav.addEventListener('animationend', () => show(next()));
+    // picking a picture means you want to look at it: stop there
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        setPlaying(false);
+        show(i);
+      }),
+    );
+    toggle.addEventListener('click', () => {
+      setPlaying(!nav.classList.contains('is-playing'));
+    });
+    const io = new IntersectionObserver(([e]) => nav.classList.toggle('is-away', !e.isIntersecting));
+    io.observe(hero);
+    document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+
+    nav.hidden = false;
+    // nothing moves by itself for people who asked for less motion; the button still starts it
+    setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

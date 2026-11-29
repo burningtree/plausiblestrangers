@@ -24,15 +24,15 @@ export const site = {
   twitter: '@plstrangers',
   // Leave empty to hide.
   email: '',
-  // The people behind it, shown on /about. `links` are optional.
+  // The people behind it, shown on /about. `role` (a few words next to the name) and `links` are optional.
   people: [
     {
       name: 'Tree',
-      role: 'ideas, direction, words, the final say',
+      role: undefined as string | undefined,
       location: 'Czech Republic',
       // a photo in public/art/people/, e.g. '/art/people/tree.webp'
       photo: '/art/people/tree.webp' as string | undefined,
-      bio: "I've loved electronic music for as long as I can remember: French electro and electroclash, Czech oddballs like MIDI Lidi, anything that makes a dancefloor feel slightly wrong in a good way. I always wanted to make my own, but never had the training, the instruments or the studio. Now I spend my evenings with a machine that plays everything I can't. I bring the ideas and the words, listen to a lot of tries, and keep the few that feel like they should exist.",
+      bio: "I'm the one standing too close to the speakers. I never learned to play, so in the evenings I tell the machine what I hear in my head. Then I wait for the bass to come in.",
       links: [] as { label: string; href: string }[],
     },
   ],

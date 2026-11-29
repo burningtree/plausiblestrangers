@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The downloads live apart from the site, on public.plausiblestrangers.com: MP3s of
+// The downloads live apart from the site, on s.plausiblestrangers.com: MP3s of
 // every song and the stems (each part, and all of them as one zip). Locally they
 // sit in files/ (not in git), laid out exactly as on the server.
 //

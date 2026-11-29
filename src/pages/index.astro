@@ -7,9 +7,13 @@ import Stamp from '../components/Stamp.astro';
 import Icon from '../components/Icon.astro';
 import { getCatalog, isCopy, isAlbum, isUnfinished, hasAudio, releaseUrl, fmtTotal, fmtDate, playable } from '../lib/catalog';
 import { getNews, newsUrl, fmtDate as fmtNewsDate, getArchive, archiveUrl, playableArchive } from '../lib/catalog';
+import { blurStyle } from '../lib/catalog';
 import { site } from '../site';
 import { influences } from '../data/influences';
 import { graph, band, bandRef, website, breadcrumbs, abs, isoDuration } from '../lib/seo';
+
+// the picture behind "what we are", one of the about page's backdrops
+const TEASER = '/art/about/backdrops/lake.webp';
 
 // the biggest influences (tier 1 in src/data/influences.ts), in that file's order
 const topInfluences = influences.filter((i) => i.tier === 1).map((i) => i.name);
@@ -28,7 +32,7 @@ const groups = [
 ].filter((g) => g.items.length);
 const latestNews = (await getNews()).slice(0, 2);
 // next to the news: the newest songs that aren't on a record yet, ready to play
-const latest = (await getArchive()).filter((a) => a.data.audio).slice(0, 2);
+const latest = (await getArchive()).filter((a) => a.data.audio).slice(0, 4);
 const shortDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).toLowerCase();
 ---
 
@@ -141,22 +145,30 @@ const shortDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', m
   </section>
 
   <section class="home-what" aria-labelledby="what">
-    <h2 id="what" class="label">what we are</h2>
+    <img
+      class="home-what-img"
+      src={TEASER}
+      srcset={`${TEASER.replace('.webp', '-1200.webp')} 1200w, ${TEASER} 2000w`}
+      sizes="max(100vw, 48rem)"
+      style={blurStyle(TEASER)}
+      width="2000"
+      height="1125"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
     <div class="home-what-body">
-      <p class="lede">Electronic music to dance to, drift off to, and play a little too loud.</p>
-      <div>
-        <p>
-          Hypnotic grooves somewhere between house, techno and electroclash, with strange voices,
-          misplaced instruments and occasionally just noise. Made by people who always wanted to make
-          the music they love; a machine plays the instruments we never learned, and we keep only the
-          songs we'd put on ourselves.
-        </p>
-        <p class="home-influences">
-          Inspired by {topInfluences.join(', ')}{' '}
-          <a href="/about/#influences">and many more</a>.
-        </p>
-        <p class="more-link"><a href="/about/">more about us →</a></p>
-      </div>
+      <h2 id="what" class="label">what we are</h2>
+      <p class="lede">Somewhere past the last bus stop, the music is already playing.</p>
+      <p>
+        Follow the bass through the trees. It's house, techno and electroclash, made by people who never learned to
+        play, and a machine that plays what they hear in their heads. Come and dance. Nobody will ask your name.
+      </p>
+      <p class="home-influences">
+        Inspired by {topInfluences.join(', ')}{' '}
+        <a href="/about/#influences">and many more</a>.
+      </p>
+      <p class="home-what-more"><a href="/about/">more about us →</a></p>
     </div>
   </section>
 

@@ -6,7 +6,7 @@
 // Copies each part to files/stems/<slug>/<part>.mp3 (as it is, no re-encoding),
 // measures its loudness (4 values a second, like peaks-hd) and writes
 // src/data/stems.json, keyed by the song's audio path. Then `npm run files` zips
-// them and `npm run files:upload` puts them on public.plausiblestrangers.com.
+// them and `npm run files:upload` puts them on s.plausiblestrangers.com.
 import { readFileSync, writeFileSync, readdirSync, copyFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { execFileSync } from 'node:child_process';

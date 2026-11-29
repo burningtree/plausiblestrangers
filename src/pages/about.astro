@@ -2,9 +2,10 @@
 // About: the longer version of "what we are".
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Backdrops from '../components/Backdrops.astro';
 import Cc0Badge from '../components/Cc0Badge.astro';
 import PixelArt from '../components/PixelArt.astro';
-import { getCatalog, getArchive, blurStyle, isCopy } from '../lib/catalog';
+import { blurStyle } from '../lib/catalog';
 import { site } from '../site';
 import { influences, slug, type Influence } from '../data/influences';
 import spotifyData from '../data/influences-spotify.json';
@@ -48,17 +49,39 @@ const tiles = influences.map((i) => {
   };
 });
 const usesSpotify = tiles.some((t) => t.spotifyImage);
-const PORTRAIT = '/art/about/plausible-strangers.webp';
+// the first one is shown large, the others in a row under it
+const PHOTOS = [
+  {
+    src: '/art/about/red-light.webp',
+    size: 1254,
+    alt: 'Two figures in black raincoats back to back under a concrete roof, one with blond hair blown across the face, the other hooded and breathing out smoke, lit by a red neon tube.',
+  },
+  {
+    src: '/art/about/cables.webp',
+    size: 1254,
+    alt: 'Two figures sitting close together, faces cropped or turned away, one in torn pale cloth and the other in crumpled black plastic, beside red cables and a rack of machines.',
+  },
+  {
+    src: '/art/about/plausible-strangers.webp',
+    size: 1600,
+    alt: 'Two figures seen from behind, holding hands in a grey fog, under the words PLAUSIBLE STRANGERS in heavy worn type.',
+  },
+];
 
-const { releases, tracksOf } = await getCatalog();
-const archive = await getArchive();
-const released = releases.reduce((n, r) => n + tracksOf(r.id).filter((t) => !isCopy(t)).length, 0); // each song once, even if it's on two records
-const songs = released + archive.length;
+// the quick contents under the title: the ids of the headings below, in reading order
+const TOC = [
+  ['a-what', 'what we are'],
+  ['a-people', 'people'],
+  ['a-free', 'free music'],
+  ['a-influences', 'inspiration'],
+  ['a-live', 'live'],
+  ['a-else', 'contact'],
+];
 ---
 
 <Base
   title="about"
-  description="What Plausible Strangers is, how the songs happen, who we listen to, and why we don't hide the machines."
+  description="An electronic music experiment: human imagination, machine-generated sound. Who we are and who inspires us."
   image="/art/about/plausible-strangers.jpg"
   imageAlt="Two figures seen from behind, holding hands in a grey fog, under the words PLAUSIBLE STRANGERS"
   type="profile"
@@ -74,7 +97,7 @@ const songs = released + archive.length;
       member: site.people.map((p) => ({
         '@type': 'Person',
         name: p.name,
-        roleName: p.role,
+        ...(p.role && { roleName: p.role }),
         ...(p.location && { homeLocation: { '@type': 'Country', name: p.location } }),
         ...(p.photo && { image: abs(p.photo) }),
       })),
@@ -83,23 +106,74 @@ const songs = released + archive.length;
   )}
 >
   <article class="about">
-    <p class="crumbs"><a href="/">home</a> / about</p>
-    <h1 class="title">about</h1>
+    <header class="about-hero">
+      <Backdrops>
+        <div>
+          <p class="crumbs"><a href="/">home</a> / about</p>
+          <h1 class="title">Plausible Strangers</h1>
+        </div>
+      </Backdrops>
+    </header>
+
+    <nav class="about-toc" aria-label="on this page">
+      <ul>
+        {TOC.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
 
     <div class="about-layout">
     <aside class="about-side">
-    <figure class="about-portrait">
-      <img
-        src={PORTRAIT}
-        srcset={`/art/about/plausible-strangers-640.webp 640w, ${PORTRAIT} 1600w`}
-        sizes="(min-width: 68rem) 40vw, 100vw"
-        class="blur"
-        style={blurStyle(PORTRAIT)}
-        width="1600"
-        height="1600"
-        alt="Two figures seen from behind, holding hands in a grey fog, under the words PLAUSIBLE STRANGERS in heavy worn type."
-      />
-    </figure>
+    <div class="about-photos">
+      {
+        PHOTOS.map(({ src, size, alt }, i) => (
+          <img
+            src={src}
+            srcset={`${src.replace('.webp', '-640.webp')} 640w, ${src} ${size}w`}
+            sizes={i === 0 ? '(min-width: 68rem) 40vw, 100vw' : '(min-width: 68rem) 20vw, 50vw'}
+            class="blur"
+            style={blurStyle(src)}
+            width={size}
+            height={size}
+            alt={alt}
+          />
+        ))
+      }
+    </div>
+    </aside>
+    <div class="about-text">
+
+    <section aria-labelledby="a-what" class="about-story">
+      <h2 id="a-what" class="label">what we are</h2>
+      <p class="lede">An electronic music experiment. Human imagination, machine-generated sound.</p>
+      <p>
+        The last bus turns around here. You walk the rest of the way along the forest road, until you can hear the
+        bass. Then you see red light between the trees, wet concrete, people dancing in their raincoats. Somebody has
+        lit a fire in a barrel. Nobody asks your name.
+      </p>
+      <p>
+        It's house, techno, electroclash. You've never heard these songs before, but they feel familiar, because
+        they're chasing the sounds we've loved all our lives. A voice comes in over the beat, and it belongs to
+        nobody. For a moment it all turns almost classical. Then there's a burst of noise, the kick drops back in, and
+        the whole place is moving.
+      </p>
+      <p>
+        Somewhere behind the smoke, a machine is playing everything we never learned to play. For years these songs
+        were stuck in our heads, with no way out. Now we bring an idea, a mood, sometimes the words, and the machine
+        answers. Sometimes it gets them wrong, and the song is better for it. We listen, learn a little more about how
+        music works, and try again. Most of it never leaves the room. There's only one rule:
+      </p>
+      <p class="lede about-line">If it makes us dance, it stays.</p>
+      <p>
+        Around six, the music stops. For a minute there's only birdsong and the ringing in your ears. People find
+        their bikes and drift off into the fog, and nobody says goodbye. On the first bus home, you catch yourself
+        tapping the last bass line on the window. You don't know what the song was called, or who was dancing next to
+        you. You'd recognise them both anywhere.
+      </p>
+      <p class="muted">
+        This night never happened. The pictures, the sounds and the voices are made with AI, and often some of the
+        words are too. The ideas are ours, and so is the final say.
+      </p>
+    </section>
 
     <section class="about-people-section" aria-labelledby="a-people">
       <h2 id="a-people" class="label">the people behind it</h2>
@@ -110,7 +184,7 @@ const songs = released + archive.length;
               {p.photo && <img class="about-person-photo" src={p.photo} alt={`${p.name}`} width="460" height="460" loading="lazy" />}
               <div>
               <p class="about-person">
-                <strong>{p.name}</strong> <span class="muted">{p.role}</span>
+                <strong>{p.name}</strong> {p.role && <span class="muted">{p.role}</span>}
                 {p.location && <span class="about-person-where">{p.location}</span>}
               </p>
               <p>{p.bio}</p>
@@ -129,114 +203,21 @@ const songs = released + archive.length;
         }
       </ul>
     </section>
-    </aside>
-    <div class="about-text">
-
-    <section aria-labelledby="a-what">
-      <h2 id="a-what" class="label">what we are</h2>
-      <p class="lede">An electronic music experiment. Human imagination, machine-generated sound.</p>
-      <p>
-        We are not a band in the traditional sense. Plausible Strangers is a human-directed, AI-generated music
-        project. Nobody plays an instrument here and nobody sings into a microphone. The machines make the sounds.
-        We decide which accidents deserve to exist.
-      </p>
-      <p>
-        There's no band photo, because there's no band. There's no invented backstory either: no mysterious
-        producer, no imaginary city we grew up in. Just people who love music, a machine, and a lot of listening.
-      </p>
-    </section>
-
-    <section aria-labelledby="a-human">
-      <h2 id="a-human" class="label">why a machine</h2>
-      <p>
-        We have loved music all our lives and always wanted to make our own. What we never had was the rest: years
-        of lessons, a music education, a room full of instruments and the hands to play them all. So for a long time
-        the songs stayed in our heads.
-      </p>
-      <p>
-        The machine plays the instruments we never learned. It doesn't decide what a song is about, how it should
-        feel, or when it's finished. That part is human, and it takes a lot of listening: most of what the machine
-        makes, we throw away.
-      </p>
-    </section>
-
-    <section aria-labelledby="a-how">
-      <h2 id="a-how" class="label">how a song happens</h2>
-      <ol class="about-steps">
-        <li><strong>Something catches our ear:</strong> a sound, a topic, a song we love.</li>
-        <li><strong>We invent an idea,</strong> and words if it wants any, often written with AI language models.</li>
-        <li>
-          <strong>The machine makes the rest.</strong> Usually we give it just the idea and a mood; the prompt is on
-          every song's page.
-        </li>
-        <li><strong>We choose</strong> what stays, what goes, and where it belongs.</li>
-      </ol>
-      <p>Sounds by Suno, lyrics often co-written with language models, artwork generated. Ideas and choices are ours.</p>
-    </section>
-
-    <section aria-labelledby="a-sound">
-      <h2 id="a-sound" class="label">what it sounds like</h2>
-      <p>
-        Hypnotic electronic music somewhere between house, techno and electroclash. Strange rhythms, synthetic
-        voices, misplaced instruments, playful melodies. Occasionally a little classical elegance. Occasionally
-        just noise.
-      </p>
-      <p>
-        We experiment, discard, repeat and keep what feels unfamiliar. There is no fixed genre and no particular
-        destination.
-      </p>
-    </section>
-
-    <section aria-labelledby="a-why">
-      <h2 id="a-why" class="label">why we don't hide the machines</h2>
-      <p>
-        Because hiding them would be the least interesting thing to do. Making music this way is strange, and the
-        strangeness is part of the music: the near misses, the voices that almost make sense, the accidents that turn
-        out better than the plan.
-      </p>
-      <p>
-        So everything is open. The lyrics, the instructions, the unfinished album, the songs we decided not to
-        release. You can see exactly where the human ends and the machine begins, or at least where we think it does.
-      </p>
-    </section>
 
     <section aria-labelledby="a-free" id="free" class="about-free">
       <h2 id="a-free" class="label">free music</h2>
       <p>
-        Everything we make is yours too. All our songs are dedicated to the public domain under{' '}
-        <a href={site.license.url} rel="license">CC0</a>: as far as the law allows, we waive every right we have in
-        them. Listen, download, share, sample, remix, put them in a film or a game, sell them. You don't have to ask,
-        and you don't have to credit us (though we'd love to hear what you made).
-      </p>
-      <p>
-        It's in the spirit of the free music movement, and it fits how these songs come to be: a machine plays the
-        instruments and we choose what to keep. Locking that up never felt right. Music wants to be passed around.
+        Everything we make is yours too. Our songs are in the public domain under{' '}
+        <a href={site.license.url} rel="license">CC0</a>, as far as the law allows. Share them, sample them, remix
+        them, put them in a film, sell them. You don't have to ask or credit us, though we'd love to hear what you
+        made. Music wants to be passed around.
       </p>
       <p class="muted">
-        Two exceptions: our remixes of other people's songs, and a few library songs made on free plans that allow personal use only. Those aren't ours to give away, and their pages say so.
+        Two exceptions: our remixes of other people's songs, and a few library songs made on free plans that allow
+        personal use only. Those aren't ours to give away, and their pages say so.
       </p>
       <p><Cc0Badge /></p>
     </section>
-
-    <section aria-labelledby="a-here">
-      <h2 id="a-here" class="label">what's here</h2>
-      <ul class="about-here">
-        <li>
-          <a href="/#records">{releases.length} records</a>, playable, with sleeves you can turn over and vinyl you can
-          watch spin.
-        </li>
-        <li>
-          <a href="/library/">the library</a>: all {songs} songs, including {archive.length} that never made it onto a
-          record.
-        </li>
-        <li>lyrics that light up as they're sung, the prompt behind every song, and a picture of how each one sounds.</li>
-        <li><a href="/news/">news</a>, when something happens.</li>
-      </ul>
-      <p class="muted">
-        No cookies, no analytics, no algorithm deciding what you hear next. Just files on a server.
-      </p>
-    </section>
-
     </div>
     </div>
 
@@ -292,7 +273,7 @@ const songs = released + archive.length;
     </div>
     <script is:inline>
       // the sticky side column: if it's taller than the window, let it stop
-      // with its bottom in view (negative top) instead of hiding the people
+      // with its bottom in view (negative top) instead of hiding the end
       (() => {
         const side = document.querySelector('.about-side');
         if (!side) return;
@@ -317,6 +298,22 @@ const songs = released + archive.length;
           { once: true },
         );
       })();
+      // the quick contents scroll smoothly. Only for that one jump: left on, it
+      // would also animate the scroll when changing pages
+      document.querySelector('.about-toc')?.addEventListener('click', (e) => {
+        if (!e.target.closest('a') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const root = document.documentElement;
+        root.style.scrollBehavior = 'smooth';
+        const done = () => {
+          root.style.scrollBehavior = '';
+          document.removeEventListener('scrollend', done);
+          document.removeEventListener('astro:before-swap', done);
+          clearTimeout(timer);
+        };
+        const timer = setTimeout(done, 2000); // already there: no scrollend comes
+        document.addEventListener('scrollend', done);
+        document.addEventListener('astro:before-swap', done);
+      });
       // a new order on every visit, so the big tiles land somewhere different each time
       (() => {
         const grid = document.querySelector('.influence-grid');

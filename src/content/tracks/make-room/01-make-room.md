@@ -15,6 +15,7 @@ style: |-
   Global bass and experimental hip-hop with South Asian rhythmic accents and Middle Eastern modal melody. Driving syncopated hip-hop drums meet dancehall swing, heavy sub-bass, sharp metallic percussion, and a high-register, ornamented synth hook that repeats insistently. Minimal arrangement with deliberate space; add glitchy breaks and clipped vocal chops between sections. Swaggering female rap, fast and rhythmically precise, with a rebellious, self-possessed delivery. Tight, punchy low end and dry, forward vocals against a focused electronic mix.
 isrc: "QTAFD2675551"
 spotify: "https://open.spotify.com/track/1ThxIqrDn2jx7qI6QLpPre"
+appleMusic: "https://music.apple.com/us/album/make-room-single/6840333530?i=6840333531"
 deezer: "https://www.deezer.com/track/4444905751"
 ---
 [Intro]

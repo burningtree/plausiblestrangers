@@ -29,8 +29,8 @@ async function images(dir) {
   for (const e of await readdir(abs, { withFileTypes: true })) {
     const rel = `${dir}/${e.name}`;
     if (e.isDirectory()) out.push(...(await images(rel)));
-    // full-size only: the -480/-640 thumbnails share the same picture
-    else if (/\.(webp|jpe?g|png)$/i.test(e.name) && !/-(480|640)\.\w+$/.test(e.name) && !/\.jpg$/i.test(e.name))
+    // full-size only: the -480/-640/-1200 versions share the same picture
+    else if (/\.(webp|jpe?g|png)$/i.test(e.name) && !/-(480|640|1200)\.\w+$/.test(e.name) && !/\.jpg$/i.test(e.name))
       out.push(rel);
   }
   return out;
