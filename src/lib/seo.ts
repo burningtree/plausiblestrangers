@@ -25,7 +25,7 @@ export const band = (extra: Record<string, unknown> = {}) => ({
   alternateName: 'plausible strangers.',
   url: SITE_URL + '/',
   description: site.description,
-  image: abs('/art/about/plausible-strangers.jpg'),
+  image: abs('/art/about/avatar.jpg'),
   genre: ['Electronic', 'Electroclash', 'House', 'Techno', 'Experimental'],
   sameAs: site.links.map((l) => l.href),
   ...extra,

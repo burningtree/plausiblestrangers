@@ -4025,6 +4025,21 @@ main:has(> .home) {
 .home-small p {
   max-width: 34rem;
 }
+/* our avatar, round like on the platforms linked beside it */
+.home-avatar {
+  width: min(100%, 15rem);
+  border-radius: 50%;
+}
+/* its paper is almost the light page's: multiplied, it's a soft darker disc */
+:root[data-theme='light'] .home-avatar {
+  mix-blend-mode: multiply;
+}
+@media (min-width: 48rem) {
+  .home-avatar {
+    width: min(100%, 20rem);
+    justify-self: end;
+  }
+}
 
 @media (min-width: 48rem) {
   .home-small {
