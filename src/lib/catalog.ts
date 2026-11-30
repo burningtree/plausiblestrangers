@@ -70,10 +70,12 @@ export async function getArchive() {
   );
 }
 
-// "R.U.R. - Original Version" and "R.U.R." are versions of the same song
+// "R.U.R. - Original Version" and "R.U.R." are versions of the same song,
+// and so are "The Other Side of Here #1" and "#2"
 export const songBase = (title: string) =>
   title
     .split(/\s+[-–—]\s+/)[0]
+    .replace(/\s+#\d+\s*$/, '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
