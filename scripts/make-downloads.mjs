@@ -73,10 +73,11 @@ for (const kind of ['tracks', 'archive']) {
 }
 
 // the source files: everything audio in the folder, except stems and kept originals
+// (an album's pre-master files sit in its "originals" folder)
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
     const p = join(dir, d.name);
-    if (d.isDirectory()) return / - stems$/i.test(d.name) ? [] : walk(p);
+    if (d.isDirectory()) return /[- ]stems$|^originals$/i.test(d.name) ? [] : walk(p);
     return RANK[extname(d.name).toLowerCase()] !== undefined && !/_original\.\w+$/i.test(d.name) ? [p] : [];
   });
 }
