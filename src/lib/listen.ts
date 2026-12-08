@@ -1,5 +1,6 @@
 // Where a record or a song can be heard besides here: the streaming stores
-// (links in its frontmatter), DistroKid's page of all of them, and Suno.
+// (links in its frontmatter), DistroKid's page of all of them, and where it was made
+// (Suno, ACE Music, HeartMuLa).
 export interface Listen {
   name: string;
   /** what it is, in a few words */
@@ -13,6 +14,8 @@ interface Links {
   deezer?: string;
   hyperfollow?: string;
   suno?: string;
+  ace?: string;
+  heartmula?: string;
 }
 
 export function listenLinks(d: Links, more?: Links): Listen[] {
@@ -23,6 +26,8 @@ export function listenLinks(d: Links, more?: Links): Listen[] {
     all.deezer && { name: 'deezer', note: 'stream', href: all.deezer },
     all.hyperfollow && { name: 'all stores', note: 'tidal, youtube, amazon…', href: all.hyperfollow },
     all.suno && { name: 'suno', note: 'where it was made', href: all.suno },
+    all.ace && { name: 'ace music', note: 'where it was made', href: all.ace },
+    all.heartmula && { name: 'heartmula', note: 'where it was made', href: all.heartmula },
   ].filter((l): l is Listen => !!l);
 }
 

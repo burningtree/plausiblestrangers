@@ -25,8 +25,8 @@ const OUT = path.join(ROOT, 'src/content/archive');
 const HIDE_LYRICS = [/plausible strangers remix/i];
 
 // Cyrillic → Latin, so Russian titles get readable URLs too
-const CYR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
-const translit = (s) => s.replace(/[а-яё]/gi, (ch) => {
+const CYR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',і:'i',ї:'yi',є:'ye',ґ:'g'};
+const translit = (s) => s.replace(/[а-яёіїєґ]/gi, (ch) => {
   const l = CYR[ch.toLowerCase()] ?? '';
   return ch === ch.toLowerCase() ? l : l.charAt(0).toUpperCase() + l.slice(1);
 });

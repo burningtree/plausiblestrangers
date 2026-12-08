@@ -931,9 +931,9 @@ import Icon from './Icon.astro';
       }
       return;
     }
-    // a tracklist row plays its track, unless you clicked the title link or its download menu
+    // a tracklist row plays its track, unless you clicked the title link, its download menu or its grip
     const row = target.closest<HTMLElement>('.tl-row');
-    if (row && !target.closest('a, [data-dl-menu]')) {
+    if (row && !target.closest('a, [data-dl-menu], [data-grip]')) {
       row.querySelector<HTMLElement>('[data-play]')?.click();
       return;
     }

@@ -42,6 +42,8 @@ const { release, newer, older } = Astro.props as { release: Release; newer?: Rel
 const { tracksOf } = await getCatalog();
 const tracks = tracksOf(release.id);
 const ready = tracks.filter(hasAudio);
+// tracks made on a free plan that only allows personal use: not CC0
+const personal = tracks.filter((t) => t.data.personalUse);
 const printedTracks = tracks.flatMap((track, position) => {
   const index = ready.indexOf(track);
   const style = printedTrackStyle(release.id, position);
@@ -88,6 +90,7 @@ const zipReadme = [
   '',
   `Licence: ${site.license.title} (${site.license.url}).`,
   'No rights reserved: play it, share it, remix it — no need to ask.',
+  ...(personal.length ? [`Except ${personal.map((t) => t.data.title).join(', ')}: personal use only (made on a free plan), not CC0.`] : []),
   '',
 ].join('\n');
 const zipPlan = JSON.stringify({ name: zipName, readme: zipReadme, formats: Object.fromEntries(zipFormats.map((f) => [f.format, f.files])) });
@@ -102,7 +105,7 @@ const zipPlan = JSON.stringify({ name: zipName, readme: zipReadme, formats: Obje
   jsonLd={graph(
     {
       '@type': 'MusicAlbum',
-      license: site.license.url,
+      license: personal.length ? undefined : site.license.url,
       '@id': abs(releaseUrl(release.id)) + '#album',
       name: d.title,
       url: abs(releaseUrl(release.id)),
@@ -202,13 +205,16 @@ const zipPlan = JSON.stringify({ name: zipName, readme: zipReadme, formats: Obje
       )}
     </header>
 
-    <ol class="tracklist">
+    <ol class="tracklist" data-sortable={release.id}>
       {
         tracks.map((t) => {
           const id = `${release.id}/${t.id.split('/').pop()!.replace(/^\d+-/, '')}`;
           const qi = ready.indexOf(t);
           return (
             <li class:list={['tl-row', { 'tl-row--silent': qi < 0 }]} data-row={id}>
+              <button type="button" class="tl-grip" data-grip aria-label={`move ${t.data.title} (drag, or ↑ ↓)`} title="drag to reorder">
+                <Icon name="menu" />
+              </button>
               {qi >= 0 ? (
                 <PlayButton queue={release.id} index={qi} id={id} label={`play ${t.data.title}`} iconOnly class="play--icon" />
               ) : (
@@ -234,6 +240,9 @@ const zipPlan = JSON.stringify({ name: zipName, readme: zipReadme, formats: Obje
         })
       }
     </ol>
+    <p class="order-reset" data-order-reset={release.id} hidden>
+      your own order, kept in this browser · <button type="button" data-order-copy>copy link</button> · <button type="button" data-order-back>put it back</button>
+    </p>
 
     {
       hasNotes && (
@@ -286,5 +295,7 @@ const zipPlan = JSON.stringify({ name: zipName, readme: zipReadme, formats: Obje
 
 <script>
   import { initAlbumZip } from '../../../lib/album-zip';
+  import { initTrackOrder } from '../../../lib/track-order';
   initAlbumZip();
+  document.addEventListener('astro:page-load', initTrackOrder);
 </script>

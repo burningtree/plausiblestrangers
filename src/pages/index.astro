@@ -27,8 +27,10 @@ const records = releases.map((r) => {
 // each song once, even when it's on two records
 const trackCount = records.reduce((s, x) => s + x.tracks.filter((t) => !isCopy(t)).length, 0);
 const groups = [
-  { label: 'albums', items: records.filter((x) => isAlbum(x.r)), album: true },
-  { label: 'eps & singles', items: records.filter((x) => !isAlbum(x.r)), album: false },
+  { label: 'albums', items: records.filter((x) => !isUnfinished(x.r) && isAlbum(x.r)), album: true },
+  { label: 'eps & singles', items: records.filter((x) => !isUnfinished(x.r) && !isAlbum(x.r)), album: false },
+  // records still being made: last, small like the eps
+  { label: 'unreleased', items: records.filter((x) => isUnfinished(x.r)), album: false, unreleased: true },
 ].filter((g) => g.items.length);
 const latestNews = (await getNews()).slice(0, 2);
 // next to the news: the newest songs that aren't on a record yet, ready to play
@@ -100,7 +102,7 @@ const shortDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', m
     </h2>
     {
       groups.map((g) => (
-        <div class="record-group">
+        <div class:list={['record-group', { 'record-group--unreleased': g.unreleased }]}>
           <h3 class="sublabel">{g.label}</h3>
           <ol class:list={['records', { 'records--albums': g.album }]}>
             {

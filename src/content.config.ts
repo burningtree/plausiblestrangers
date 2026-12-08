@@ -58,6 +58,9 @@ const tracks = defineCollection({
     style: z.string().optional(),
     suno: z.string().url().optional(),
     ace: z.string().url().optional(),
+    heartmula: z.string().url().optional(),
+    // made on a free plan that only allows personal use: not ours to give away, so not CC0
+    personalUse: z.boolean().default(false),
     notes: z.string().optional(),
     // the recording's code in the stores
     isrc: z.string().regex(/^[A-Z]{2}[A-Z0-9]{3}\d{7}$/).optional(),

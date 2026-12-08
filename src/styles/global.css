@@ -288,6 +288,12 @@ html.is-playing .player-toggle > .when-paused {
 .record-group + .record-group {
   margin-top: 1.5rem;
 }
+/* records still being made: set apart from the finished ones by a dashed line */
+.record-group + .record-group--unreleased {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px dashed var(--faint);
+}
 .records--albums .record {
   display: block;
   padding-bottom: 2.75rem;
@@ -898,6 +904,67 @@ a {
 }
 .tl-row--silent {
   cursor: default;
+}
+
+/* reorder a record's songs, just in this browser (src/lib/track-order.ts):
+   a grip in the margin left of each row, shown on hover */
+.tracklist[data-sortable] .tl-row {
+  position: relative;
+}
+.tl-grip {
+  position: absolute;
+  left: -2rem;
+  top: 0;
+  bottom: 0;
+  width: 2rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font-size: 0.95rem;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.tl-row:hover .tl-grip,
+.tl-grip:focus-visible {
+  opacity: 1;
+}
+.tl-grip:hover {
+  color: var(--ink);
+}
+@media (hover: none) {
+  .tl-grip {
+    opacity: 0.6;
+  }
+}
+.tracklist.is-sorting,
+.tracklist.is-sorting * {
+  cursor: grabbing;
+  user-select: none;
+}
+.tl-row.is-dragging {
+  z-index: 2;
+  background: var(--hover);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+}
+.order-reset {
+  margin: -2.75rem 0 3.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--mute);
+}
+.order-reset button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  cursor: pointer;
 }
 .tl-row--silent:hover {
   background: none;

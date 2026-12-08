@@ -104,6 +104,7 @@ const details: [string, string | undefined][] = [
 ---
 
 <Base
+  licensed={!t.personalUse}
   title={`${t.title} — ${r.title}`}
   image={r.cover?.replace(/\.webp$/, '.jpg')}
   imageAlt={`Cover of ${r.title} by Plausible Strangers`}
@@ -112,7 +113,7 @@ const details: [string, string | undefined][] = [
   jsonLd={graph(
     {
       '@type': 'MusicRecording',
-      license: site.license.url,
+      license: t.personalUse ? undefined : site.license.url,
       '@id': abs(trackUrl(track)) + '#recording',
       name: t.title,
       url: abs(trackUrl(track)),
@@ -222,9 +223,13 @@ const details: [string, string | undefined][] = [
           </>
         )}
         <dt>license</dt>
-        <dd>
-          <a href={site.license.url} rel="license" title={site.license.title}>CC0 1.0</a> · free, no rights reserved
-        </dd>
+        {t.personalUse ? (
+          <dd>personal use only, not CC0: made on a free plan{t.machine && ` of ${t.machine}`}, so it isn't ours to give away</dd>
+        ) : (
+          <dd>
+            <a href={site.license.url} rel="license" title={site.license.title}>CC0 1.0</a> · free, no rights reserved
+          </dd>
+        )}
       </dl>
     </section>
 

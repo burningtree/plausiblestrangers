@@ -41,6 +41,21 @@ export default defineConfig({
   // (GitHub Pages serves it via public/CNAME.)
   site: 'https://plausiblestrangers.com',
   devToolbar: { enabled: false },
+  // songs that moved (library → a record, or between records): their old addresses
+  // keep working, as small pages that send you on
+  redirects: {
+    ...Object.fromEntries(
+      Object.entries({
+        'we-leave-as-noise': ['neon-tuxedo', 'clarinet-clash', 'don-t-fix-it', 'bite-the-voltage', 'we-leave-as-noise', 'je-suis-un-accident', 'ah', 'i-just-dance-like-one', 'a-slight-mispronunciation', 'les-choses-bougent', 'intimate-interference', 'everything-looks-like-you', 'pull-me-tight', 'seven-beautiful-errors'],
+        probably: ['almost-together', 'fields-of-gold', 'i-remember-you', 'spatio-temporal-dissonance', 'the-other-side-of-here-2', 'two-incompatible-realities'],
+      }).flatMap(([record, songs]) => songs.map((s) => [`/library/${s}`, `/records/${record}/${s}/`])),
+    ),
+    '/library/tch-variant-1': '/records/we-leave-as-noise/tch-1/',
+    '/records/probably/violence-mecanique': '/records/we-leave-as-noise/violence-mecanique/',
+    '/records/probably/the-door': '/records/the-door/the-door/',
+    '/records/probably/hypnotic-euphoria-version-2': '/library/hypnotic-euphoria-version-2/',
+    '/records/probably/distorted-bass-loop': '/library/distorted-bass-loop/',
+  },
   prefetch: { prefetchAll: true },
   vite: { plugins: [devFiles] },
 });

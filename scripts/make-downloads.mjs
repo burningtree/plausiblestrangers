@@ -66,6 +66,8 @@ for (const kind of ['tracks', 'archive']) {
       release,
       number: Number(field(fm, 'number')) || undefined,
       created: field(fm, 'created'),
+      personalUse: field(fm, 'personalUse') === 'true',
+      remix: field(fm, 'remix') === 'true',
     });
   }
 }
@@ -126,7 +128,12 @@ for (const song of songs) {
     ['album_artist', 'Plausible Strangers'],
     ...(rel ? [['album', rel.title], ['track', String(song.number)]] : []),
     ...(year ? [['date', year]] : []),
-    ['copyright', 'CC0 1.0 — no rights reserved'],
+    // CC0 only for what is ours to give: not free-plan songs, not remixes of other people's songs
+    ...(song.personalUse
+      ? [['copyright', 'Personal use only — not CC0 (made on a free plan)']]
+      : song.remix
+        ? []
+        : [['copyright', 'CC0 1.0 — no rights reserved']]),
   ];
   const withCover = cover && existsSync(cover);
   const picture = withCover
