@@ -1,5 +1,7 @@
 ---
-title: "The Distance Between Us Was Warm #1"
+title: "The Distance Between Us"
+release: "probably"
+number: 8
 created: "2026-11-28"
 duration: 251.1
 audio: "/audio/archive/the-distance-between-us-was-warm-1.m4a"

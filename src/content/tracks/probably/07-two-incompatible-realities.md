@@ -1,7 +1,7 @@
 ---
 title: "Two Incompatible Realities"
 release: "probably"
-number: 8
+number: 7
 created: "2026-11-28"
 duration: 352.2
 audio: "/audio/archive/two-incompatible-realities.m4a"

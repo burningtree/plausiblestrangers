@@ -1,7 +1,7 @@
 ---
 title: "The Door"
 kind: "EP"
-catalog: "ps004"
+catalog: "ps005"
 vinylLabel: { x: 21, y: 83, zoom: 325 }
 date: "2026-11-20"
 cover: "/covers/the-door.webp"

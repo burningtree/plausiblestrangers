@@ -1,7 +1,5 @@
 ---
 title: "Spatio-Temporal Dissonance"
-release: "probably"
-number: 2
 created: "2026-11-24"
 duration: 156.9
 audio: "/audio/archive/spatio-temporal-dissonance.m4a"

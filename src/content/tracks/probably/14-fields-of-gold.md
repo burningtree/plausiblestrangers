@@ -1,7 +1,7 @@
 ---
 title: "Fields of Gold"
 release: "probably"
-number: 13
+number: 14
 created: "2026-11-22"
 duration: 359
 audio: "/audio/archive/fields-of-gold.m4a"

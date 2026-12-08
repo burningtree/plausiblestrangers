@@ -1,7 +1,7 @@
 ---
 title: "Baroque Acid"
 kind: "EP"
-catalog: "ps001"
+catalog: "ps003"
 vinylLabel: { x: 99, y: 76, zoom: 310 }
 date: "2026-11-20"
 cover: "/covers/baroque-acid.webp"

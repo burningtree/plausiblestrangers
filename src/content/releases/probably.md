@@ -1,7 +1,7 @@
 ---
 title: "Probably"
 kind: "album"
-catalog: "ps006"
+catalog: "ps007"
 vinylLabel: { x: 100, y: 70, zoom: 350 }
 status: "unfinished"
 cover: "/covers/probably.webp"

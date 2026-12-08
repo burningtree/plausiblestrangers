@@ -1,7 +1,7 @@
 ---
 title: "Make Room"
 kind: "EP"
-catalog: "ps003"
+catalog: "ps001"
 vinylLabel: { x: 100, y: 83, zoom: 305 }
 date: "2026-11-18"
 cover: "/covers/make-room.webp"

@@ -1,8 +1,10 @@
 ---
 title: "My Shadow Has a Double"
+release: "probably"
+number: 12
 created: "2026-11-30"
-duration: 339
-audio: "/audio/archive/my-shadow-has-a-double.m4a"
+duration: 286
+audio: "/audio/probably/16-my-shadow-has-a-double.m4a"
 bpm: 132
 instrumental: false
 tags: "french electro, melodic house, abstract hip-hop, IDM"

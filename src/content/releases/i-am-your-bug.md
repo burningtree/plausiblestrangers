@@ -1,7 +1,7 @@
 ---
 title: "I Am Your Bug"
 kind: "album"
-catalog: "ps005"
+catalog: "ps004"
 vinylLabel: { x: 93, y: 78, zoom: 310 }
 date: "2026-11-21"
 cover: "/covers/i-am-your-bug.webp"

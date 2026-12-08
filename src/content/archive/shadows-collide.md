@@ -1,7 +1,5 @@
 ---
 title: "Shadows Collide"
-release: "probably"
-number: 12
 duration: 260.1
 bpm: 120
 audio: "/audio/probably/06-shadows-collide.m4a"
