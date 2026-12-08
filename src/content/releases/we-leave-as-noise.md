@@ -1,7 +1,7 @@
 ---
 title: "We Leave as Noise"
 kind: "album"
-catalog: "ps007"
+catalog: "ps008"
 status: "unfinished"
 cover: "/covers/we-leave-as-noise.webp"
 ---

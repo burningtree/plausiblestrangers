@@ -1,5 +1,7 @@
 ---
 title: "Everybody Looks Better in the Dark"
+release: "everybody-looks-better-in-the-dark"
+number: 1
 created: "2026-11-26"
 duration: 319.1
 audio: "/audio/archive/everybody-looks-better-in-the-dark.m4a"

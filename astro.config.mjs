@@ -50,6 +50,7 @@ export default defineConfig({
         probably: ['almost-together', 'fields-of-gold', 'i-remember-you', 'spatio-temporal-dissonance', 'the-other-side-of-here-2', 'two-incompatible-realities'],
       }).flatMap(([record, songs]) => songs.map((s) => [`/library/${s}`, `/records/${record}/${s}/`])),
     ),
+    '/library/everybody-looks-better-in-the-dark': '/records/everybody-looks-better-in-the-dark/everybody-looks-better-in-the-dark/',
     '/library/tch-variant-1': '/records/we-leave-as-noise/tch-1/',
     '/records/probably/violence-mecanique': '/records/we-leave-as-noise/violence-mecanique/',
     '/records/probably/the-door': '/records/the-door/the-door/',

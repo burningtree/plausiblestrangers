@@ -30,7 +30,13 @@ const groups = [
   { label: 'albums', items: records.filter((x) => !isUnfinished(x.r) && isAlbum(x.r)), album: true },
   { label: 'eps & singles', items: records.filter((x) => !isUnfinished(x.r) && !isAlbum(x.r)), album: false },
   // records still being made: last, small like the eps
-  { label: 'unreleased', items: records.filter((x) => isUnfinished(x.r)), album: false, unreleased: true },
+  // (newest first by catalog number, albums and singles mixed, since they all look alike here)
+  {
+    label: 'unreleased',
+    items: records.filter((x) => isUnfinished(x.r)).sort((a, b) => b.r.data.catalog.localeCompare(a.r.data.catalog)),
+    album: false,
+    unreleased: true,
+  },
 ].filter((g) => g.items.length);
 const latestNews = (await getNews()).slice(0, 2);
 // next to the news: the newest songs that aren't on a record yet, ready to play
