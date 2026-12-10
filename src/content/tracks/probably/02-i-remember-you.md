@@ -2,6 +2,7 @@
 title: "I Remember You"
 release: "probably"
 number: 2
+isrc: "QTAJG2660163"
 created: "2026-11-27"
 duration: 242.0
 audio: "/audio/archive/i-remember-you.m4a"

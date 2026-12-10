@@ -2,6 +2,7 @@
 title: "The Distance Between Us"
 release: "probably"
 number: 8
+isrc: "QTAJG2660169"
 created: "2026-11-28"
 duration: 251.1
 audio: "/audio/archive/the-distance-between-us-was-warm-1.m4a"

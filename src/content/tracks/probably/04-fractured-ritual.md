@@ -2,6 +2,7 @@
 title: "Fractured Ritual"
 release: "probably"
 number: 4
+isrc: "QTAJG2660165"
 duration: 232.8
 bpm: 123
 audio: "/audio/probably/03-fractured-ritual.m4a"

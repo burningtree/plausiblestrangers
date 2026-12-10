@@ -2,6 +2,7 @@
 title: "Fields of Gold"
 release: "probably"
 number: 14
+isrc: "QTAJG2660175"
 created: "2026-11-22"
 duration: 359
 audio: "/audio/archive/fields-of-gold.m4a"

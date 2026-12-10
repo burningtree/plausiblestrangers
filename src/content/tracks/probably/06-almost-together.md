@@ -2,6 +2,7 @@
 title: "Almost Together"
 release: "probably"
 number: 6
+isrc: "QTAJG2660167"
 created: "2026-11-24"
 duration: 231
 audio: "/audio/archive/almost-together.m4a"

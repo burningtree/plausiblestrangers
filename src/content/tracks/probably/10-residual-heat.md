@@ -2,6 +2,7 @@
 title: "Residual Heat"
 release: "probably"
 number: 10
+isrc: "QTAJG2660171"
 duration: 308.8
 audio: "/audio/probably/09-residual-heat.m4a"
 bpm: 126

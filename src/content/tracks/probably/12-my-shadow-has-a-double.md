@@ -2,6 +2,7 @@
 title: "My Shadow Has a Double"
 release: "probably"
 number: 12
+isrc: "QTAJG2660173"
 created: "2026-11-30"
 duration: 286
 audio: "/audio/probably/16-my-shadow-has-a-double.m4a"

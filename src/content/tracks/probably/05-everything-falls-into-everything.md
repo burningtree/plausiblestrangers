@@ -2,6 +2,7 @@
 title: "Everything Falls Into Everything"
 release: "probably"
 number: 5
+isrc: "QTAJG2660166"
 created: "2026-11-24"
 duration: 222
 bpm: 132

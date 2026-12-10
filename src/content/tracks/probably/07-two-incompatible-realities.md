@@ -2,6 +2,7 @@
 title: "Two Incompatible Realities"
 release: "probably"
 number: 7
+isrc: "QTAJG2660168"
 created: "2026-11-28"
 duration: 352.2
 audio: "/audio/archive/two-incompatible-realities.m4a"
