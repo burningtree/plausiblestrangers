@@ -240,9 +240,16 @@ const zipPlan = JSON.stringify({ name: zipName, readme: zipReadme, formats: Obje
         })
       }
     </ol>
-    <p class="order-reset" data-order-reset={release.id} hidden>
-      your own order, kept in this browser · <button type="button" data-order-copy>copy link</button> · <button type="button" data-order-back>put it back</button>
-    </p>
+    {tracks.length > 1 && (
+      <p class="order-reset" data-order-reset={release.id}>
+        <button type="button" class="order-shuffle" data-order-shuffle title="play the songs in a random order (kept in this browser)">
+          <Icon name="shuffle" /> shuffle
+        </button>
+        <span data-order-custom hidden>
+          · your own order, kept in this browser · <button type="button" data-order-copy>copy link</button> · <button type="button" data-order-back>put it back</button>
+        </span>
+      </p>
+    )}
 
     {
       hasNotes && (

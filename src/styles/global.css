@@ -966,6 +966,21 @@ a {
   text-decoration: underline;
   cursor: pointer;
 }
+.order-reset .order-shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--mute);
+  text-decoration: none;
+}
+/* (the page's HTML is minified, so the gap before "· your own order" is made here) */
+.order-reset [data-order-custom] {
+  margin-left: 0.5em;
+}
+.order-reset .order-shuffle:hover,
+.order-reset .order-shuffle:focus-visible {
+  color: var(--ink);
+}
 .tl-row--silent:hover {
   background: none;
 }

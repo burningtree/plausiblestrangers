@@ -1,7 +1,7 @@
 ---
 title: "Intimate Interference"
 release: "we-leave-as-noise"
-number: 12
+number: 10
 created: "2026-11-28"
 duration: 197.3
 audio: "/audio/archive/intimate-interference.m4a"

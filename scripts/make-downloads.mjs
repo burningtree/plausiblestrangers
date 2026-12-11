@@ -101,7 +101,9 @@ function sourceFor(song) {
       return named || placed;
     })
     .filter((s) => Math.abs(lengthOf(s) - song.duration) <= TOLERANCE);
-  fits.sort((a, b) => a.rank - b.rank);
+  // the best format first; among equals, the record's own folder (its master) over a loose copy
+  const inPlace = (s) => (album && s.folder === album && s.number === song.number ? 0 : 1);
+  fits.sort((a, b) => a.rank - b.rank || inPlace(a) - inPlace(b));
   return fits[0];
 }
 

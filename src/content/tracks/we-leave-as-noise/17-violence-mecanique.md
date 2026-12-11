@@ -1,7 +1,7 @@
 ---
 title: "Violence Mécanique"
 release: "we-leave-as-noise"
-number: 18
+number: 17
 duration: 214.8
 audio: "/audio/probably/08-violence-mecanique.m4a"
 bpm: 134

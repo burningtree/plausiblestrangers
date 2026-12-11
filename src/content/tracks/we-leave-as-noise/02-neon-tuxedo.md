@@ -1,7 +1,7 @@
 ---
 title: "Neon Tuxedo"
 release: "we-leave-as-noise"
-number: 7
+number: 2
 created: "2026-11-18"
 duration: 147.8
 bpm: 125

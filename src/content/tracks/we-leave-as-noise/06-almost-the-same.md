@@ -1,7 +1,7 @@
 ---
 title: "Almost the Same"
 release: "we-leave-as-noise"
-number: 13
+number: 6
 created: "2026-11-20"
 duration: 226.2
 bpm: 136

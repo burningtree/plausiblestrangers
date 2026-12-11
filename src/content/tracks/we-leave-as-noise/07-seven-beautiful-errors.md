@@ -1,7 +1,7 @@
 ---
 title: "Seven Beautiful Errors"
 release: "we-leave-as-noise"
-number: 1
+number: 7
 created: "2026-11-25"
 duration: 212.4
 audio: "/audio/archive/seven-beautiful-errors.m4a"

@@ -1,7 +1,7 @@
 ---
 title: "We Leave as Noise"
 release: "we-leave-as-noise"
-number: 11
+number: 12
 created: "2026-11-29"
 duration: 223.9
 audio: "/audio/archive/we-leave-as-noise.m4a"

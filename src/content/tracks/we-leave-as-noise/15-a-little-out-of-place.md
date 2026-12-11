@@ -1,10 +1,10 @@
 ---
-title: "A Little Out of Place #1"
+title: "A Little Out of Place"
 release: "we-leave-as-noise"
-number: 6
+number: 15
 created: "2026-11-30"
 duration: 198
-audio: "/audio/archive/a-little-out-of-place-1.m4a"
+audio: "/audio/archive/a-little-out-of-place.m4a"
 bpm: 134
 instrumental: false
 tags: "electroclash, UK garage, ethio-jazz, minimal"

@@ -1,7 +1,7 @@
 ---
 title: "Spatio-Temporal Dissonance"
 release: "we-leave-as-noise"
-number: 15
+number: 13
 created: "2026-11-24"
 duration: 156.9
 audio: "/audio/archive/spatio-temporal-dissonance.m4a"

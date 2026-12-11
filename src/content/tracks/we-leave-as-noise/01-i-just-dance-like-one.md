@@ -1,7 +1,7 @@
 ---
 title: "I Just Dance Like One"
 release: "we-leave-as-noise"
-number: 9
+number: 1
 created: "2026-11-23"
 duration: 237.8
 audio: "/audio/archive/i-just-dance-like-one.m4a"

@@ -3,7 +3,8 @@
 // play queue all follow it, so "play what exists" plays your version.
 // It is also written into the page address (?order=1.4.2…, the songs' real track
 // numbers), so the link can be shared: opening it shows that order.
-// Grab a row by its grip (mouse or touch), or focus the grip and use ↑ / ↓.
+// Grab a row by its grip (mouse or touch), or focus the grip and use ↑ / ↓,
+// or press "shuffle" for a random order.
 
 const key = (release: string) => `ps:order:${release}`;
 
@@ -13,6 +14,8 @@ function setup(list: HTMLOListElement) {
   const release = list.dataset.sortable!;
   const queueEl = document.querySelector<HTMLScriptElement>(`script[data-queue="${CSS.escape(release)}"]`);
   const reset = document.querySelector<HTMLElement>(`[data-order-reset="${CSS.escape(release)}"]`);
+  // the "your own order · copy link · put it back" part, shown only once the order is yours
+  const custom = reset?.querySelector<HTMLElement>('[data-order-custom]');
   const rows = () => [...list.querySelectorAll<HTMLLIElement>(':scope > li[data-row]')];
   const original = rows().map((r) => r.dataset.row!);
 
@@ -43,7 +46,7 @@ function setup(list: HTMLOListElement) {
       } catch {}
     }
     const changed = order.some((id, i) => id !== original[i]);
-    if (reset) reset.hidden = !changed;
+    if (custom) custom.hidden = !changed;
     list.classList.toggle('is-reordered', changed);
     // the address carries the order, so it can be shared as it is
     const url = new URL(location.href);
@@ -75,6 +78,20 @@ function setup(list: HTMLOListElement) {
 
   reset?.querySelector('[data-order-back]')?.addEventListener('click', () => {
     apply(original);
+    commit();
+  });
+  // shuffle: a random order (never the one already showing), kept like a dragged one
+  reset?.querySelector('[data-order-shuffle]')?.addEventListener('click', () => {
+    const now = rows().map((r) => r.dataset.row!);
+    let next = now;
+    while (next.every((id, i) => id === now[i])) {
+      next = [...now];
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+    }
+    apply(next);
     commit();
   });
   const copy = reset?.querySelector<HTMLButtonElement>('[data-order-copy]');

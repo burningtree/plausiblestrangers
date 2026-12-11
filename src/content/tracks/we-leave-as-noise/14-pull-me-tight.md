@@ -1,12 +1,11 @@
 ---
 title: "Pull me tight"
 release: "we-leave-as-noise"
-number: 17
+number: 14
 created: "2026-11-27"
 instrumental: false
 machine: "HeartMuLa MusicX"
 heartmula: "https://heartmula.com/s/fikYTGEQAlS1"
-personalUse: true
 duration: 213.2
 audio: "/audio/archive/pull-me-tight.m4a"
 bpm: 142

@@ -46,7 +46,7 @@ export default defineConfig({
   redirects: {
     ...Object.fromEntries(
       Object.entries({
-        'we-leave-as-noise': ['neon-tuxedo', 'clarinet-clash', 'don-t-fix-it', 'bite-the-voltage', 'we-leave-as-noise', 'je-suis-un-accident', 'i-just-dance-like-one', 'almost-the-same', 'les-choses-bougent', 'intimate-interference', 'everything-looks-like-you', 'pull-me-tight', 'seven-beautiful-errors', 'a-little-out-of-place-1', 'incorrectly-correct', 'spatio-temporal-dissonance', 'dance-instructions-for-nobody'],
+        'we-leave-as-noise': ['neon-tuxedo', 'clarinet-clash', 'don-t-fix-it', 'bite-the-voltage', 'we-leave-as-noise', 'je-suis-un-accident', 'i-just-dance-like-one', 'almost-the-same', 'les-choses-bougent', 'intimate-interference', 'everything-looks-like-you', 'pull-me-tight', 'seven-beautiful-errors', 'a-little-out-of-place', 'incorrectly-correct', 'spatio-temporal-dissonance', 'dance-instructions-for-nobody'],
         probably: ['almost-together', 'fields-of-gold', 'i-remember-you', 'the-other-side-of-here-2', 'two-incompatible-realities', 'my-shadow-has-a-double'],
       }).flatMap(([record, songs]) => songs.map((s) => [`/library/${s}`, `/records/${record}/${s}/`])),
     ),
@@ -55,6 +55,8 @@ export default defineConfig({
     '/records/we-leave-as-noise/ah': '/library/ah/',
     '/library/a-slight-mispronunciation': '/records/we-leave-as-noise/almost-the-same/',
     '/records/we-leave-as-noise/a-slight-mispronunciation': '/records/we-leave-as-noise/almost-the-same/',
+    '/library/a-little-out-of-place-1': '/records/we-leave-as-noise/a-little-out-of-place/',
+    '/records/we-leave-as-noise/a-little-out-of-place-1': '/records/we-leave-as-noise/a-little-out-of-place/',
     '/library/tch-variant-1': '/records/we-leave-as-noise/tch-1/',
     '/records/probably/violence-mecanique': '/records/we-leave-as-noise/violence-mecanique/',
     '/records/probably/the-door': '/records/the-door/the-door/',
