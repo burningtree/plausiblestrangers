@@ -1,7 +1,7 @@
 ---
 title: "Don't Fix It"
 release: "we-leave-as-noise"
-number: 3
+number: 5
 created: "2026-11-20"
 duration: 125.6
 audio: "/audio/archive/don-t-fix-it.m4a"

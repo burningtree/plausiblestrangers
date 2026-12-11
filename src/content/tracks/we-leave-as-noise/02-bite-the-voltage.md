@@ -1,7 +1,7 @@
 ---
 title: "Bite The Voltage"
 release: "we-leave-as-noise"
-number: 4
+number: 2
 created: "2026-11-24"
 duration: 212
 audio: "/audio/archive/bite-the-voltage.m4a"

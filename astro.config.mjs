@@ -46,18 +46,21 @@ export default defineConfig({
   redirects: {
     ...Object.fromEntries(
       Object.entries({
-        'we-leave-as-noise': ['neon-tuxedo', 'clarinet-clash', 'don-t-fix-it', 'bite-the-voltage', 'we-leave-as-noise', 'je-suis-un-accident', 'ah', 'i-just-dance-like-one', 'a-slight-mispronunciation', 'les-choses-bougent', 'intimate-interference', 'everything-looks-like-you', 'pull-me-tight', 'seven-beautiful-errors'],
+        'we-leave-as-noise': ['neon-tuxedo', 'clarinet-clash', 'don-t-fix-it', 'bite-the-voltage', 'we-leave-as-noise', 'je-suis-un-accident', 'i-just-dance-like-one', 'almost-the-same', 'les-choses-bougent', 'intimate-interference', 'everything-looks-like-you', 'pull-me-tight', 'seven-beautiful-errors', 'a-little-out-of-place-1', 'incorrectly-correct', 'spatio-temporal-dissonance', 'dance-instructions-for-nobody'],
         probably: ['almost-together', 'fields-of-gold', 'i-remember-you', 'the-other-side-of-here-2', 'two-incompatible-realities', 'my-shadow-has-a-double'],
       }).flatMap(([record, songs]) => songs.map((s) => [`/library/${s}`, `/records/${record}/${s}/`])),
     ),
     '/library/everybody-looks-better-in-the-dark': '/records/everybody-looks-better-in-the-dark/everybody-looks-better-in-the-dark/',
     '/library/the-distance-between-us-was-warm-1': '/records/probably/the-distance-between-us/',
+    '/records/we-leave-as-noise/ah': '/library/ah/',
+    '/library/a-slight-mispronunciation': '/records/we-leave-as-noise/almost-the-same/',
+    '/records/we-leave-as-noise/a-slight-mispronunciation': '/records/we-leave-as-noise/almost-the-same/',
     '/library/tch-variant-1': '/records/we-leave-as-noise/tch-1/',
     '/records/probably/violence-mecanique': '/records/we-leave-as-noise/violence-mecanique/',
     '/records/probably/the-door': '/records/the-door/the-door/',
     '/records/probably/hypnotic-euphoria-version-2': '/library/hypnotic-euphoria-version-2/',
     '/records/probably/distorted-bass-loop': '/library/distorted-bass-loop/',
-    '/records/probably/spatio-temporal-dissonance': '/library/spatio-temporal-dissonance/',
+    '/records/probably/spatio-temporal-dissonance': '/records/we-leave-as-noise/spatio-temporal-dissonance/',
     '/records/probably/shadows-collide': '/library/shadows-collide/',
   },
   prefetch: { prefetchAll: true },

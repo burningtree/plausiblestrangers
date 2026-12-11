@@ -1,5 +1,7 @@
 ---
 title: "A Little Out of Place #1"
+release: "we-leave-as-noise"
+number: 6
 created: "2026-11-30"
 duration: 198
 audio: "/audio/archive/a-little-out-of-place-1.m4a"

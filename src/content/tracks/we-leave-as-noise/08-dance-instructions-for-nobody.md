@@ -1,5 +1,7 @@
 ---
 title: "Dance Instructions for Nobody"
+release: "we-leave-as-noise"
+number: 8
 created: "2026-11-20"
 duration: 230
 audio: "/audio/archive/dance-instructions-for-nobody.m4a"

@@ -1,5 +1,7 @@
 ---
 title: "Incorrectly Correct"
+release: "we-leave-as-noise"
+number: 14
 created: "2026-11-27"
 duration: 109.4
 audio: "/audio/archive/incorrectly-correct.m4a"

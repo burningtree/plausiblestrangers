@@ -1,7 +1,5 @@
 ---
 title: "Ah"
-release: "we-leave-as-noise"
-number: 7
 created: "2026-11-19"
 duration: 151.1
 bpm: 132

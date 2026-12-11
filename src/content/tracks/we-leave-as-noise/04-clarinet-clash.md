@@ -1,7 +1,7 @@
 ---
 title: "Clarinet Clash"
 release: "we-leave-as-noise"
-number: 2
+number: 4
 created: "2026-11-22"
 duration: 124.9
 audio: "/audio/archive/clarinet-clash.m4a"

@@ -1,7 +1,7 @@
 ---
 title: "Je suis un accident"
 release: "we-leave-as-noise"
-number: 6
+number: 3
 created: "2026-11-25"
 duration: 136.2
 audio: "/audio/archive/je-suis-un-accident.m4a"

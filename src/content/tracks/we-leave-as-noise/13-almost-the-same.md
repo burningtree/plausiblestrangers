@@ -1,7 +1,7 @@
 ---
-title: "A slight mispronunciation"
+title: "Almost the Same"
 release: "we-leave-as-noise"
-number: 10
+number: 13
 created: "2026-11-20"
 duration: 226.2
 bpm: 136
@@ -10,7 +10,7 @@ machine: "ace music v1"
 ace: "https://acemusic.ai/song/pibg5nwzhtp3?sh=5pEv6Qwg8pd"
 style: |-
   Hypnotic experimental electroclash, 136 BPM, dry punchy house drums, elastic bass, icy synths, detached synthetic female speech, long multisyllabic rhymes, rhythmic word loops, surreal, raw club sound. The voice should sound almost like a speech-synthesis system discovering rhymes by accident. Each new line repeats the phonetic structure of the previous one, but changes its meaning. In the final minute, layer fragments of different verses over the same four-on-the-floor beat, turning the rhymes into a strange polyrhythmic instrument.
-audio: "/audio/archive/a-slight-mispronunciation.m4a"
+audio: "/audio/archive/almost-the-same.m4a"
 ---
 [Intro — whispered, left/right stereo]
 
