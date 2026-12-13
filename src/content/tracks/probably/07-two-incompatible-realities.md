@@ -3,6 +3,9 @@ title: "Two Incompatible Realities"
 release: "probably"
 number: 7
 isrc: "QTAJG2660168"
+spotify: "https://open.spotify.com/track/01jRRKp642LB4C3Jbv4jEK"
+appleMusic: "https://music.apple.com/us/album/two-incompatible-realities/6845287004?i=6845287012"
+deezer: "https://www.deezer.com/track/4468323632"
 created: "2026-11-28"
 duration: 352.2
 audio: "/audio/archive/two-incompatible-realities.m4a"

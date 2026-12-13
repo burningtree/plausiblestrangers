@@ -3,6 +3,9 @@ title: "My Shadow Has a Double"
 release: "probably"
 number: 12
 isrc: "QTAJG2660173"
+spotify: "https://open.spotify.com/track/32Dxhl8GVfnaP8E7pZPpTm"
+appleMusic: "https://music.apple.com/us/album/my-shadow-has-a-double/6845287004?i=6845287017"
+deezer: "https://www.deezer.com/track/4468323692"
 created: "2026-11-30"
 duration: 286
 audio: "/audio/probably/16-my-shadow-has-a-double.m4a"

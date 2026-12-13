@@ -3,6 +3,9 @@ title: "Fields of Gold"
 release: "probably"
 number: 14
 isrc: "QTAJG2660175"
+spotify: "https://open.spotify.com/track/5zq7VYlSjeiKK11siOMfts"
+appleMusic: "https://music.apple.com/us/album/fields-of-gold/6845287004?i=6845287022"
+deezer: "https://www.deezer.com/track/4468323712"
 created: "2026-11-22"
 duration: 359
 audio: "/audio/archive/fields-of-gold.m4a"

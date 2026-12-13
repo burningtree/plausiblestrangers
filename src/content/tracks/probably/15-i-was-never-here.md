@@ -3,6 +3,9 @@ title: "I Was Never Here"
 release: "probably"
 number: 15
 isrc: "QTAJG2660176"
+spotify: "https://open.spotify.com/track/4ZFoFXNNAm2t4OajvsZ6lc"
+appleMusic: "https://music.apple.com/us/album/i-was-never-here/6845287004?i=6845287024"
+deezer: "https://www.deezer.com/track/4468323722"
 duration: 170.0
 audio: "/audio/probably/07-i-was-never-here.m4a"
 bpm: 136

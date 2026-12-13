@@ -3,6 +3,9 @@ title: "Perhaps We Never Left"
 release: "probably"
 number: 11
 isrc: "QTAJG2660172"
+spotify: "https://open.spotify.com/track/4ZqdnjdLHPwmYlD7aPGGEO"
+appleMusic: "https://music.apple.com/us/album/perhaps-we-never-left/6845287004?i=6845287016"
+deezer: "https://www.deezer.com/track/4468323682"
 created: "2026-11-24"
 duration: 188
 audio: "/audio/probably/13-perhaps-we-never-left.m4a"

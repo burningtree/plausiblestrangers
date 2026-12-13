@@ -3,6 +3,9 @@ title: "Almost Together"
 release: "probably"
 number: 6
 isrc: "QTAJG2660167"
+spotify: "https://open.spotify.com/track/3UUstQcyRjegT58WA3U2lc"
+appleMusic: "https://music.apple.com/us/album/almost-together/6845287004?i=6845287011"
+deezer: "https://www.deezer.com/track/4468323622"
 created: "2026-11-24"
 duration: 231
 audio: "/audio/archive/almost-together.m4a"

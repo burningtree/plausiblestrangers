@@ -3,6 +3,9 @@ title: "Everything Falls Into Everything"
 release: "probably"
 number: 5
 isrc: "QTAJG2660166"
+spotify: "https://open.spotify.com/track/5BAzCI5iwatTbB1np0cSta"
+appleMusic: "https://music.apple.com/us/album/everything-falls-into-everything/6845287004?i=6845287010"
+deezer: "https://www.deezer.com/track/4468323612"
 created: "2026-11-24"
 duration: 222
 bpm: 132

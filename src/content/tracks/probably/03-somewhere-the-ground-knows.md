@@ -3,6 +3,9 @@ title: "Somewhere, The Ground Knows"
 release: "probably"
 number: 3
 isrc: "QTAJG2660164"
+spotify: "https://open.spotify.com/track/5vn2pHG6eST17m0JmIAdYJ"
+appleMusic: "https://music.apple.com/us/album/somewhere-the-ground-knows/6845287004?i=6845287008"
+deezer: "https://www.deezer.com/track/4468323592"
 duration: 190.9
 audio: "/audio/probably/02-somewhere-the-ground-knows.m4a"
 bpm: 118

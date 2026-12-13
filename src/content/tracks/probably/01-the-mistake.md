@@ -3,6 +3,9 @@ title: "The Mistake"
 release: "probably"
 number: 1
 isrc: "QTAJG2660162"
+spotify: "https://open.spotify.com/track/3S6RJcwRE4ap9MwnJfeerw"
+appleMusic: "https://music.apple.com/us/album/the-mistake/6845287004?i=6845287006"
+deezer: "https://www.deezer.com/track/4468323572"
 duration: 212.8
 audio: "/audio/probably/01-the-mistake.m4a"
 bpm: 132

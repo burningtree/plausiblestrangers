@@ -3,6 +3,9 @@ title: "The Other Side of Here #2"
 release: "probably"
 number: 9
 isrc: "QTAJG2660170"
+spotify: "https://open.spotify.com/track/0iyzeXQwL5gZXYcoww8OHH"
+appleMusic: "https://music.apple.com/us/album/the-other-side-of-here-2/6845287004?i=6845287014"
+deezer: "https://www.deezer.com/track/4468323662"
 created: "2026-11-27"
 duration: 199.9
 audio: "/audio/archive/the-other-side-of-here-2.m4a"

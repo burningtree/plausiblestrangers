@@ -3,6 +3,9 @@ title: "I Remember You"
 release: "probably"
 number: 2
 isrc: "QTAJG2660163"
+spotify: "https://open.spotify.com/track/5GyMeAEdKsENgaO5Gm1l86"
+appleMusic: "https://music.apple.com/us/album/i-remember-you/6845287004?i=6845287007"
+deezer: "https://www.deezer.com/track/4468323582"
 created: "2026-11-27"
 duration: 242.0
 audio: "/audio/archive/i-remember-you.m4a"

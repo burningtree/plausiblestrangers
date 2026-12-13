@@ -3,6 +3,9 @@ title: "Fractured Ritual"
 release: "probably"
 number: 4
 isrc: "QTAJG2660165"
+spotify: "https://open.spotify.com/track/4yGNKZoSxXnumoh20vlv3P"
+appleMusic: "https://music.apple.com/us/album/fractured-ritual/6845287004?i=6845287009"
+deezer: "https://www.deezer.com/track/4468323602"
 duration: 232.8
 bpm: 123
 audio: "/audio/probably/03-fractured-ritual.m4a"

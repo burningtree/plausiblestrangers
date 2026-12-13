@@ -3,6 +3,9 @@ title: "Residual Heat"
 release: "probably"
 number: 10
 isrc: "QTAJG2660171"
+spotify: "https://open.spotify.com/track/4oyh5ymJk2mMlS1US8ILKJ"
+appleMusic: "https://music.apple.com/us/album/residual-heat/6845287004?i=6845287015"
+deezer: "https://www.deezer.com/track/4468323672"
 duration: 308.8
 audio: "/audio/probably/09-residual-heat.m4a"
 bpm: 126

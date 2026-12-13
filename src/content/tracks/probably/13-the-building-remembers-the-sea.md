@@ -3,6 +3,9 @@ title: "The Building Remembers the Sea"
 release: "probably"
 number: 13
 isrc: "QTAJG2660174"
+spotify: "https://open.spotify.com/track/16qc8RfAaMlYffGrbcC4R1"
+appleMusic: "https://music.apple.com/us/album/the-building-remembers-the-sea/6845287004?i=6845287020"
+deezer: "https://www.deezer.com/track/4468323702"
 duration: 229.1
 audio: "/audio/probably/10-the-building-remembers-the-sea.m4a"
 bpm: 118

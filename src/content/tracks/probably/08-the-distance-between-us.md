@@ -3,6 +3,9 @@ title: "The Distance Between Us"
 release: "probably"
 number: 8
 isrc: "QTAJG2660169"
+spotify: "https://open.spotify.com/track/4uZMfkF6LFjwCYuJPb0k7z"
+appleMusic: "https://music.apple.com/us/album/the-distance-between-us/6845287004?i=6845287013"
+deezer: "https://www.deezer.com/track/4468323642"
 created: "2026-11-28"
 duration: 251.1
 audio: "/audio/archive/the-distance-between-us-was-warm-1.m4a"
