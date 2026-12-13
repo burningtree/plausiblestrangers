@@ -1,5 +1,5 @@
 ---
-title: "Bite The Voltage"
+title: "Bite the Voltage"
 release: "we-leave-as-noise"
 number: 9
 created: "2026-11-24"

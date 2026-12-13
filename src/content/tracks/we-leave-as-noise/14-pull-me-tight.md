@@ -1,5 +1,5 @@
 ---
-title: "Pull me tight"
+title: "Pull Me Tight"
 release: "we-leave-as-noise"
 number: 14
 created: "2026-11-27"
