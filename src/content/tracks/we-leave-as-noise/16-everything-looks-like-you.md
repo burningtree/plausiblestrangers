@@ -2,6 +2,9 @@
 title: "Everything Looks Like You"
 release: "we-leave-as-noise"
 number: 16
+isrc: "QTAJK2674664"
+spotify: "https://open.spotify.com/track/2saBbJ23KMmKoP65sKcZkx"
+appleMusic: "https://music.apple.com/us/album/everything-looks-like-you/6847556455?i=6847556471"
 created: "2026-11-29"
 duration: 204.4
 audio: "/audio/archive/everything-looks-like-you.m4a"

@@ -2,6 +2,9 @@
 title: "Je suis un accident"
 release: "we-leave-as-noise"
 number: 4
+isrc: "QTAJK2674651"
+spotify: "https://open.spotify.com/track/1OPgyxvB72vSaA3emPdf36"
+appleMusic: "https://music.apple.com/us/album/je-suis-un-accident/6847556455?i=6847556459"
 created: "2026-11-25"
 duration: 136.2
 audio: "/audio/archive/je-suis-un-accident.m4a"

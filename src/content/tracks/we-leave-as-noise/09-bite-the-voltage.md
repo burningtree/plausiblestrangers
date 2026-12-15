@@ -2,6 +2,9 @@
 title: "Bite the Voltage"
 release: "we-leave-as-noise"
 number: 9
+isrc: "QTAJK2674657"
+spotify: "https://open.spotify.com/track/3ESiIuN5NiyndrN2W2vl6o"
+appleMusic: "https://music.apple.com/us/album/bite-the-voltage/6847556455?i=6847556464"
 created: "2026-11-24"
 duration: 212
 audio: "/audio/archive/bite-the-voltage.m4a"

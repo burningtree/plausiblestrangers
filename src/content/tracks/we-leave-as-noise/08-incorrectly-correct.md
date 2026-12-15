@@ -2,6 +2,9 @@
 title: "Incorrectly Correct"
 release: "we-leave-as-noise"
 number: 8
+isrc: "QTAJK2674656"
+spotify: "https://open.spotify.com/track/1JH07C64IQ4tzeMf7dclUH"
+appleMusic: "https://music.apple.com/us/album/incorrectly-correct/6847556455?i=6847556463"
 created: "2026-11-27"
 duration: 109.4
 audio: "/audio/archive/incorrectly-correct.m4a"

@@ -2,6 +2,9 @@
 title: "Almost the Same"
 release: "we-leave-as-noise"
 number: 6
+isrc: "QTAJK2674653"
+spotify: "https://open.spotify.com/track/7shaDwuix2G0UeWQO5rcV6"
+appleMusic: "https://music.apple.com/us/album/almost-the-same/6847556455?i=6847556461"
 created: "2026-11-20"
 duration: 226.2
 bpm: 136

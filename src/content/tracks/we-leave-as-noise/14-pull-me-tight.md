@@ -2,6 +2,9 @@
 title: "Pull Me Tight"
 release: "we-leave-as-noise"
 number: 14
+isrc: "QTAJK2674662"
+spotify: "https://open.spotify.com/track/5KJnOUl05aPY89q8wR3jjk"
+appleMusic: "https://music.apple.com/us/album/pull-me-tight/6847556455?i=6847556469"
 created: "2026-11-27"
 instrumental: false
 machine: "HeartMuLa MusicX"

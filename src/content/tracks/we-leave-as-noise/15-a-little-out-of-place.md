@@ -2,6 +2,9 @@
 title: "A Little Out of Place"
 release: "we-leave-as-noise"
 number: 15
+isrc: "QTAJK2674663"
+spotify: "https://open.spotify.com/track/6h7f43nGrNgtgqyo8P7wZQ"
+appleMusic: "https://music.apple.com/us/album/a-little-out-of-place/6847556455?i=6847556470"
 created: "2026-11-30"
 duration: 198
 audio: "/audio/archive/a-little-out-of-place.m4a"

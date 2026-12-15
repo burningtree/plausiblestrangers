@@ -2,6 +2,9 @@
 title: "Don't Fix It"
 release: "we-leave-as-noise"
 number: 3
+isrc: "QTAJK2674646"
+spotify: "https://open.spotify.com/track/4Bu8xYEebrg12GHJLRLLbG"
+appleMusic: "https://music.apple.com/us/album/dont-fix-it/6847556455?i=6847556458"
 created: "2026-11-20"
 duration: 125.6
 audio: "/audio/archive/don-t-fix-it.m4a"

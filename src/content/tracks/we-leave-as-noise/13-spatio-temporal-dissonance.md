@@ -2,6 +2,9 @@
 title: "Spatio-Temporal Dissonance"
 release: "we-leave-as-noise"
 number: 13
+isrc: "QTAJK2674661"
+spotify: "https://open.spotify.com/track/7eZ3hoXhDIt5Grx1CdUjFH"
+appleMusic: "https://music.apple.com/us/album/spatio-temporal-dissonance/6847556455?i=6847556468"
 created: "2026-11-24"
 duration: 156.9
 audio: "/audio/archive/spatio-temporal-dissonance.m4a"

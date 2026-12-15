@@ -2,6 +2,9 @@
 title: "We Leave as Noise"
 release: "we-leave-as-noise"
 number: 12
+isrc: "QTAJK2674660"
+spotify: "https://open.spotify.com/track/47qtcntpt5EKg2vpF2LIE4"
+appleMusic: "https://music.apple.com/us/album/we-leave-as-noise/6847556455?i=6847556467"
 created: "2026-11-29"
 duration: 223.9
 audio: "/audio/archive/we-leave-as-noise.m4a"

@@ -2,6 +2,9 @@
 title: "Violence Mécanique"
 release: "we-leave-as-noise"
 number: 17
+isrc: "QTAJK2674665"
+spotify: "https://open.spotify.com/track/5gQKqJFVXHwgAj4z8VXxjE"
+appleMusic: "https://music.apple.com/us/album/violence-m%C3%A9canique/6847556455?i=6847556472"
 duration: 214.8
 audio: "/audio/probably/08-violence-mecanique.m4a"
 bpm: 134

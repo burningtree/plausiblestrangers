@@ -2,6 +2,9 @@
 title: "Clarinet Clash"
 release: "we-leave-as-noise"
 number: 5
+isrc: "QTAJK2674652"
+spotify: "https://open.spotify.com/track/5bYZdPFeiMhDaft1PNOytl"
+appleMusic: "https://music.apple.com/us/album/clarinet-clash/6847556455?i=6847556460"
 created: "2026-11-22"
 duration: 124.9
 audio: "/audio/archive/clarinet-clash.m4a"

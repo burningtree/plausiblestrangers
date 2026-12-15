@@ -339,6 +339,15 @@ html.is-playing .player-toggle > .when-paused {
     max-width: none;
   }
 }
+@container (min-width: 48rem) {
+  /* wide enough: three albums to a row */
+  .records--albums {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .records--albums .record-title {
+    font-size: clamp(1.3rem, 0.8rem + 2cqi, 1.9rem);
+  }
+}
 
 /* unfinished things */
 .stamp {

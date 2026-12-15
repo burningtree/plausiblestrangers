@@ -48,10 +48,10 @@ const fullTitle = home
     : 'plausible strangers.';
 const SITE = Astro.site ?? new URL('https://plausiblestrangers.com');
 const canonical = new URL(Astro.url.pathname, SITE).href;
-// the avatar, widened to 1200×630 so link previews don't crop it
+// the avatar, cropped to 1200×630 for link previews
 const DEFAULT_IMAGE = '/art/about/og.jpg';
 const imageUrl = new URL(image ?? DEFAULT_IMAGE, SITE).href;
-const imageAltText = imageAlt ?? (image ? `Artwork for ${title ?? 'Plausible Strangers'}` : 'Two blurred dark figures facing away from each other on pale paper, with the words PLAUSIBLE STRANGERS across them');
+const imageAltText = imageAlt ?? (image ? `Artwork for ${title ?? 'Plausible Strangers'}` : 'Two blurred dark figures behind rain-streaked glass, lit by red neon');
 // JSON-LD is embedded as a script; escape "<" so text can't close the tag
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 ---

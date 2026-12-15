@@ -2,6 +2,9 @@
 title: "Seven Beautiful Errors"
 release: "we-leave-as-noise"
 number: 7
+isrc: "QTAJK2674655"
+spotify: "https://open.spotify.com/track/4KokZ9oDBzaZEfOeIRvvGr"
+appleMusic: "https://music.apple.com/us/album/seven-beautiful-errors/6847556455?i=6847556462"
 created: "2026-11-25"
 duration: 212.4
 audio: "/audio/archive/seven-beautiful-errors.m4a"

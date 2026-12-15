@@ -2,6 +2,9 @@
 title: "I Just Dance Like One"
 release: "we-leave-as-noise"
 number: 1
+isrc: "QTAJK2674642"
+spotify: "https://open.spotify.com/track/1ce4oDQXbrsSFZV0DynWE5"
+appleMusic: "https://music.apple.com/us/album/i-just-dance-like-one/6847556455?i=6847556456"
 created: "2026-11-23"
 duration: 237.8
 audio: "/audio/archive/i-just-dance-like-one.m4a"

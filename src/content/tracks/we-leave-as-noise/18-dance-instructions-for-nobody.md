@@ -2,6 +2,9 @@
 title: "Dance Instructions for Nobody"
 release: "we-leave-as-noise"
 number: 18
+isrc: "QTAJK2674666"
+spotify: "https://open.spotify.com/track/2GMj2mhEaSAesKsy5vTVqj"
+appleMusic: "https://music.apple.com/us/album/dance-instructions-for-nobody/6847556455?i=6847556473"
 created: "2026-11-20"
 duration: 230
 audio: "/audio/archive/dance-instructions-for-nobody.m4a"

@@ -2,6 +2,9 @@
 title: "Intimate Interference"
 release: "we-leave-as-noise"
 number: 10
+isrc: "QTAJK2674658"
+spotify: "https://open.spotify.com/track/526jaP6AZk55Q5MFVF8yNM"
+appleMusic: "https://music.apple.com/us/album/intimate-interference/6847556455?i=6847556465"
 created: "2026-11-28"
 duration: 197.3
 audio: "/audio/archive/intimate-interference.m4a"

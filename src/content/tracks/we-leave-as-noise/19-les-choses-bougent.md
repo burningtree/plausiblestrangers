@@ -2,6 +2,9 @@
 title: "Les choses bougent"
 release: "we-leave-as-noise"
 number: 19
+isrc: "QTAJK2674667"
+spotify: "https://open.spotify.com/track/05WEF7UN8iv8PPJ7eJhGRF"
+appleMusic: "https://music.apple.com/us/album/les-choses-bougent/6847556455?i=6847556474"
 created: "2026-11-25"
 duration: 209.6
 audio: "/audio/archive/les-choses-bougent.m4a"
