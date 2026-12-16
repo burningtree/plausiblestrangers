@@ -1,5 +1,5 @@
 ---
-title: "Steal This Model #3"
+title: "Steal This Model (Yellow)"
 created: "2026-12-14"
 duration: 291
 audio: "/audio/archive/steal-this-model-3.m4a"
