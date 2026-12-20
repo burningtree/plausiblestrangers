@@ -2,6 +2,9 @@
 title: "Steal This Model (Blue)"
 release: "steal-this-model"
 number: 3
+isrc: "QTAJN2687377"
+spotify: "https://open.spotify.com/track/2mVqOkgfMXqxqynct3BEax"
+appleMusic: "https://music.apple.com/us/album/steal-this-model-blue/6849947305?i=6849947308"
 created: "2026-12-14"
 duration: 276.0
 audio: "/audio/archive/steal-this-model-2.m4a"

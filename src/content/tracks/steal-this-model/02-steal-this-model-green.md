@@ -2,6 +2,9 @@
 title: "Steal This Model (Green) - Claudia Version"
 release: "steal-this-model"
 number: 2
+isrc: "QTAJN2687376"
+spotify: "https://open.spotify.com/track/5eqSOb4UGbUPRJqmTkX3jl"
+appleMusic: "https://music.apple.com/us/album/steal-this-model-green-claudia-version/6849947305?i=6849947307"
 created: "2026-12-20"
 duration: 199.1
 audio: "/audio/archive/steal-this-model-4.m4a"

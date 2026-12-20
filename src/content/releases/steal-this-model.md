@@ -2,9 +2,15 @@
 title: "Steal This Model"
 kind: "single"
 catalog: "ps009"
-status: "unfinished"
+date: "2026-12-20"
 cover: "/covers/steal-this-model.webp"
 backCover: "/covers/steal-this-model-back.webp"
+label: "Plausible Strangers"
+upc: "722131170000"
+storeDate: "2026-12-20"
+spotify: "https://open.spotify.com/album/2J7VRhme8C4zOQ03wzVEFb"
+appleMusic: "https://music.apple.com/us/album/steal-this-model-single/6849947305"
+hyperfollow: "https://distrokid.com/hyperfollow/plausiblestrangers/steal-this-model"
 ---
 One song, three versions: red, green and blue. Green features [Claudia](https://claudia.gallery/), an AI pop singer and an open character anyone can use.
 

@@ -2,6 +2,9 @@
 title: "Steal This Model (Red)"
 release: "steal-this-model"
 number: 1
+isrc: "QTAJN2687375"
+spotify: "https://open.spotify.com/track/4yl6bPZaCkCMSePOPUiYod"
+appleMusic: "https://music.apple.com/us/album/steal-this-model-red/6849947305?i=6849947306"
 created: "2026-12-14"
 duration: 308.1
 audio: "/audio/archive/steal-this-model-1.m4a"
