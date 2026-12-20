@@ -1,5 +1,7 @@
 ---
-title: "Steal This Model (Magenta)"
+title: "Steal This Model (Blue)"
+release: "steal-this-model"
+number: 3
 created: "2026-12-14"
 duration: 276.0
 audio: "/audio/archive/steal-this-model-2.m4a"

@@ -1,15 +1,17 @@
 ---
-title: "Steal This Model (Black)"
-created: "2026-12-14"
-duration: 201.1
+title: "Steal This Model (Green) - Claudia Version"
+release: "steal-this-model"
+number: 2
+created: "2026-12-20"
+duration: 199.1
 audio: "/audio/archive/steal-this-model-4.m4a"
-bpm: 134
+bpm: 136
 instrumental: false
-tags: "Electroclash, IDM, Punk"
-machine: "suno v6"
-suno: "https://suno.com/song/5c8c8a46-3dce-4810-8bc9-76432770b7e8"
+tags: "Electroclash, techno, IDM"
+machine: "suno v6.1-wild"
+suno: "https://suno.com/song/521e74d8-d29c-4226-9098-09554e251c76"
 style: |-
-  Electroclash meets IDM: photocopier and printing press percussion strike clipped, staccato accents around dirty mono synth bass, cheap 1980s home-keyboard preset drums, distorted clap, buzzing arpeggio, chopped Tudor choir polyphony and glitching player piano rolls; dry and close production, granular edits, drill fills, bitcrushed voices and sudden dropouts; 134 BPM, machine-tight opening gives way to loose, joyful live human drummer at the finale; high, light upper-register female spoken vocal, sneering, deadpan, clipped rhythmic staccato phrasing, sarcastic, raw, political, sexy, bored glamour, then a shouted punk gang chorus.
+  Electroclash techno, 128 BPM driving 4/4 catwalk pulse; photocopier rhythm punctuates the intro and return of the final cut; female vocals, close, dry, deadpan, clipped spoken verses rise into euphoric sung choruses, with stacked chanted drop vocals and crisp call-and-response shouts; clean modern mix; dry analog kick, rolling acid bassline, cold detuned synth stabs, sweeping orchestral strings through the electronic builds, and a supersaw chorus lift. A filtered pre-chorus opens into a glitched IDM drop; the bridge strips to soft live drums and a warmer voice before the key change up into the final chorus.
 ---
 [Intro: photocopier rhythm, chopped choir]
 Copy. Copy. Copy. Copy.
