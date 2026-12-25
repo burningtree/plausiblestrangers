@@ -173,7 +173,7 @@ export class BoothElement extends HTMLElement {
       entry.buttons.loop.addEventListener('click', () => engine.toggleLoop(side), { signal });
       entry.buttons.reverse.addEventListener('click', () => scratch(side, -2.2), { signal });
       entry.buttons.forward.addEventListener('click', () => scratch(side, 2.2), { signal });
-      entry.buttons.sync.addEventListener('click', () => engine.sync(side), { signal });
+      entry.buttons.sync.addEventListener('click', () => syncDeck(side), { signal });
       entry.hot.forEach((button, pad) => button.addEventListener('click', event => {
         const deck = engine.decks[side];
         if (event.shiftKey) engine.clearHotCue(side, pad);
@@ -201,6 +201,14 @@ export class BoothElement extends HTMLElement {
       }
     }
 
+    function syncDeck(side: Side) {
+      const result = engine.sync(side);
+      const other = engine.decks[side === 0 ? 1 : 0].track;
+      status.textContent = result === 'beat' ? ''
+        : result === 'tempo' ? 'Tempo matched. The beat of one of these songs is too loose to line up; nudge it by hand.'
+        : other ? 'These two tempos are too far apart to match.' : 'Load the other deck first.';
+    }
+
     function sync() {
       for (const side of sides) {
         const deck = engine.decks[side];
@@ -221,8 +229,7 @@ export class BoothElement extends HTMLElement {
         entry.buttons.in.setAttribute('aria-pressed', String(deck.loopIn !== undefined));
         entry.buttons.out.setAttribute('aria-pressed', String(deck.loopOut !== undefined));
         for (const action of ['cue', 'store', 'in', 'out', 'loop', 'reverse', 'forward', 'sync']) entry.buttons[action].disabled = !deck.track || deck.loading || !!deck.error;
-        const other = engine.tempo(side === 0 ? 1 : 0), mine = engine.tempo(side);
-        entry.buttons.sync.setAttribute('aria-pressed', String(!!other && !!mine && Math.abs(other - mine) < 0.05));
+        entry.buttons.sync.setAttribute('aria-pressed', String(engine.synced(side)));
         entry.hot.forEach((button, pad) => {
           const time = deck.hotCues[pad];
           button.setAttribute('aria-pressed', String(time !== undefined));
@@ -287,7 +294,7 @@ export class BoothElement extends HTMLElement {
         let act: (() => void) | undefined;
         if (key === keys.play) act = () => toggle(side);
         else if (key === keys.cue) act = () => ready && (event.shiftKey ? engine.setCue(side) : engine.cue(side));
-        else if (key === keys.sync) act = () => ready && engine.sync(side);
+        else if (key === keys.sync) act = () => ready && syncDeck(side);
         else if (keys.pads.includes(key)) {
           const pad = keys.pads.indexOf(key);
           act = () => event.shiftKey ? engine.clearHotCue(side, pad) : ready ? engine.hotCue(side, pad) : toggle(side);

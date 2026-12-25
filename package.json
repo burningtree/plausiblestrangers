@@ -20,6 +20,7 @@
     "spectro": "node scripts/spectro-hd.mjs",
     "import:scores": "node scripts/import-scores.mjs",
     "grid": "node scripts/grid.mjs",
+    "beats": "node scripts/beats.mjs",
     "import:stems": "node scripts/import-stems.mjs",
     "files": "node scripts/files.mjs",
     "files:upload": "rsync -av --delete-after --exclude .DS_Store files/ ${FILES_HOST:-tree@koren.pp0.co}:${FILES_DIR:-/corn/plausiblestrangers}/",

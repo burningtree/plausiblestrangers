@@ -3,10 +3,18 @@ import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import VinylLabel from '../components/VinylLabel.astro';
 import { finePeaksFor, getArchive, getCatalog, hasAudio, playable, playableArchive } from '../lib/catalog';
+import beatData from '../data/beats.json';
 import { channelControls, effectLabels, mixDefaults, waveformPoints, type BoothRelease, type BoothTrack } from '../lib/booth/audio';
 
 const { releases, tracksOf } = await getCatalog();
 const library: BoothTrack[] = [];
+// the decks go by the measured tempo and beat, not the one asked for in the prompt
+const measured = beatData as Record<string, { bpm: number; first: number; kick: boolean; steady: boolean }>;
+function beatsFor(src: string) {
+  if (!measured[src]) return {};
+  const { bpm, ...beats } = measured[src];
+  return { bpm, beats };
+}
 const crate: BoothRelease[] = [];
 function waveformFor(src: string) {
   const levels = finePeaksFor(src);
@@ -26,12 +34,12 @@ for (const release of releases) {
   crate.push({ id: release.id, title: release.data.title, cover, label, back: release.data.backCover, catalog: release.data.catalog });
   for (const track of tracks) {
     const item = playable(track, release);
-    library.push({ ...item, label, album: release.id, waveform: waveformFor(item.src) });
+    library.push({ ...item, ...beatsFor(item.src), label, album: release.id, waveform: waveformFor(item.src) });
   }
 }
 for (const song of await getArchive()) {
   const track = playableArchive(song);
-  if (track) library.push({ ...track, album: 'archive', waveform: waveformFor(track.src) });
+  if (track) library.push({ ...track, ...beatsFor(track.src), album: 'archive', waveform: waveformFor(track.src) });
 }
 const playableReleases = releases.filter(release => crate.some(record => record.id === release.id));
 const queue = JSON.stringify({ crate, library }).replace(/</g, '\\u003c');
@@ -103,7 +111,7 @@ const sides = ['A', 'B'];
               <button type="button" data-action="reverse" aria-label={`Scratch deck ${side} backward`}>− scratch</button>
               <button type="button" data-action="forward" aria-label={`Scratch deck ${side} forward`}>+ scratch</button>
               <button type="button" data-action="monitor" aria-pressed="false" hidden>Headphone cue</button>
-              <button type="button" data-action="sync" aria-label={`Sync deck ${side} to the other deck's tempo`}>Sync</button>
+              <button type="button" data-action="sync" aria-label={`Sync deck ${side} to the other deck's tempo and beat`}>Sync</button>
             </div>
             <div class="booth-transport" role="group" aria-label={`Deck ${side} hot cues (shift-click clears)`}>
               {[0, 1, 2, 3].map(pad => <button type="button" data-hot={pad} aria-pressed="false" aria-label={`Hot cue ${pad + 1} on deck ${side}`}>Cue {pad + 1}</button>)}

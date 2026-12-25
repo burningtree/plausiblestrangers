@@ -16,6 +16,9 @@ class TurntableProcessor extends AudioWorkletProcessor {
   epoch = 0;
   loop = null;
   deckRate = 1;
+  pending = null; // a jump waiting for its moment on the audio clock
+  ghost = 0; // where the sound came from, faded out after such a jump
+  fade = 0;
 
   constructor() {
     super();
@@ -28,22 +31,33 @@ class TurntableProcessor extends AudioWorkletProcessor {
           this.position = Math.min(this.position, this.frames[0].length - 1);
           this.rate = this.gain = this.angle = 0;
           this.running = this.lifted = false;
-          this.loop = this.scratch = null;
+          this.loop = this.scratch = this.pending = null;
+          this.fade = 0;
           break;
         case 'eject':
           this.frames = [];
           this.epoch = data.epoch;
           this.position = this.rate = this.gain = this.angle = 0;
           this.running = this.lifted = false;
-          this.loop = this.scratch = null;
+          this.loop = this.scratch = this.pending = null;
+          this.fade = 0;
           break;
-        case 'play': this.running = data.value; break;
+        case 'play':
+          this.running = data.value;
+          this.pending = null;
+          break;
+        // be at `position` when the audio clock reads `at`, already up to speed
+        case 'align': this.pending = data.value; break;
         case 'rate': this.deckRate = data.value; break;
         case 'seek':
           this.position = data.value * sampleRate;
+          this.pending = null;
           this.effectClock = 0;
           break;
-        case 'scratch': this.scratch = data.value; break;
+        case 'scratch':
+          this.scratch = data.value;
+          if (data.value !== null) this.pending = null;
+          break;
         case 'lift': this.lifted = data.value; break;
         case 'loop': this.loop = data.value?.map(seconds => seconds * sampleRate); break;
         case 'effect':
@@ -64,6 +78,16 @@ class TurntableProcessor extends AudioWorkletProcessor {
   process(_, [outputs]) {
     const length = this.frames[0]?.length || 0;
     let ended = false;
+    if (this.pending && length && currentTime >= this.pending.at) {
+      const { at, position } = this.pending;
+      this.pending = null;
+      this.ghost = this.position;
+      this.fade = this.gain > 0.01 ? 1 : 0;
+      this.position = Math.min(length - 1, Math.max(0, (position + (currentTime - at) * this.deckRate) * sampleRate));
+      this.rate = this.deckRate;
+      this.running = true;
+      this.effectClock = 0;
+    }
     const effectFrames = Math.max(250, Math.round(sampleRate * this.beat / this.deckRate));
     for (let i = 0; i < outputs[0].length && length; i++) {
       const target = this.scratch ?? (this.running ? this.deckRate : 0);
@@ -102,6 +126,7 @@ class TurntableProcessor extends AudioWorkletProcessor {
       for (let channel = 0; channel < outputs.length; channel++) {
         const frames = this.frames[channel] ?? this.frames[0];
         let value = this.sample(frames, read) * blend + this.sample(frames, previous) * (1 - blend);
+        if (this.fade > 0) value += (this.sample(frames, this.ghost) - value) * this.fade;
         if (this.effect === 'crush') {
           if (this.effectClock % 5 === 0 || this.held?.[channel] === undefined) {
             this.held ??= [];
@@ -111,12 +136,16 @@ class TurntableProcessor extends AudioWorkletProcessor {
         }
         outputs[channel][i] = value * this.gain;
       }
+      if (this.fade > 0) {
+        this.ghost += this.rate;
+        this.fade -= 1 / 384;
+      }
       if (!this.lifted) this.position = Math.min(length - 1, Math.max(0, this.position + this.rate));
       this.angle = (this.angle + this.rate * (100 / 3) / 60 * Math.PI * 2 / sampleRate) % (Math.PI * 2);
     }
     if (ended || ++this.report >= 8) {
       this.report = 0;
-      this.port.postMessage({ epoch: this.epoch, time: this.position / sampleRate, angle: this.angle, rate: this.rate, ended });
+      this.port.postMessage({ epoch: this.epoch, time: this.position / sampleRate, at: currentTime + outputs[0].length / sampleRate, angle: this.angle, rate: this.rate, ended });
     }
     return true;
   }

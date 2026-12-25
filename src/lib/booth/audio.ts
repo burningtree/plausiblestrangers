@@ -12,6 +12,8 @@ export interface BoothTrack {
   label?: string;
   album: string;
   bpm?: number;
+  /** where the beat falls (scripts/beats.mjs) */
+  beats?: { first: number; kick: boolean; steady: boolean };
   peaks: number[];
   waveform?: number[];
   lyrics?: TimedLyric[];
@@ -97,6 +99,8 @@ class Deck {
   playing = false;
   ended = false;
   time = 0;
+  /** the audio clock's reading when the deck was at `time` */
+  timeAt = 0;
   duration = 0;
   angle = 0;
   angleAt = 0;
@@ -137,6 +141,8 @@ class BoothAudio extends EventTarget {
     this.records = recordTimelines(tracks);
   }
   handover = 0;
+  /** sync was pressed and nothing has changed since: a deck that starts comes in on the beat */
+  private locked = false;
   private context?: AudioContext;
   private ready?: Promise<void>;
   private mix?: GainNode;
@@ -255,6 +261,7 @@ class BoothAudio extends EventTarget {
       source.port.onmessage = ({ data }) => {
         if (data.epoch !== deck.version) return;
         deck.time = data.time;
+        deck.timeAt = data.at;
         deck.angle = data.angle;
         deck.angleAt = performance.now();
         deck.rate = data.rate;
@@ -283,6 +290,7 @@ class BoothAudio extends EventTarget {
     const { start = 0, play = false, focus = true } = options;
     const deck = this.decks[side];
     const version = ++deck.version;
+    this.locked = false;
     const handover = this.handover;
     deck.request?.abort();
     const request = new AbortController();
@@ -375,7 +383,7 @@ class BoothAudio extends EventTarget {
       this.resumeSides = [];
     }
     deck.playing = playing;
-    this.send(deck, 'play', playing);
+    if (!playing || !this.locked || !this.align(side, true)) this.send(deck, 'play', playing);
     if (!playing) {
       const other = side === 0 ? 1 : 0;
       if (this.active === side && this.decks[other].playing) this.active = other;
@@ -448,6 +456,7 @@ class BoothAudio extends EventTarget {
     if (deck.loading) return;
     deck.ended = false;
     deck.time = clamp(time, 0, Math.max(0, deck.duration - 0.001));
+    deck.timeAt = this.context?.currentTime ?? 0;
     this.send(deck, 'seek', deck.time);
   }
 
@@ -482,6 +491,7 @@ class BoothAudio extends EventTarget {
   setPitch(side: Side, pitch: number) {
     const deck = this.decks[side];
     deck.pitch = clamp(pitch, -16, 16);
+    this.locked = false;
     this.applyRate(deck);
     this.changed();
   }
@@ -489,6 +499,7 @@ class BoothAudio extends EventTarget {
   toggleRpm(side: Side) {
     const deck = this.decks[side];
     deck.rpm = deck.rpm === 33 ? 45 : 33;
+    this.locked = false;
     this.applyRate(deck);
     this.changed();
   }
@@ -550,14 +561,70 @@ class BoothAudio extends EventTarget {
     return bpm ? bpm * this.speed(side) : undefined;
   }
 
-  /** match this deck's tempo to the other deck's (within the ±16% pitch range) */
-  sync(side: Side) {
+  /** the other deck's tempo, or its half or double when that is closer to this track */
+  private targetTempo(side: Side) {
+    const bpm = this.decks[side].track?.bpm;
+    const other = this.tempo(side === 0 ? 1 : 0);
+    if (!bpm || !other) return undefined;
+    const own = bpm * (this.decks[side].rpm === 45 ? 1.35 : 1);
+    const far = (tempo: number) => Math.abs(Math.log(tempo / own));
+    return [other, other / 2, other * 2].reduce((a, b) => (far(b) < far(a) ? b : a));
+  }
+
+  /** both decks run at the same tempo (or one at exactly half the other) */
+  synced(side: Side) {
+    const target = this.targetTempo(side);
+    return !!target && Math.abs(this.tempo(side)! - target) < 0.05;
+  }
+
+  /**
+   * match this deck's tempo to the other deck's (within the ±16% pitch range) and
+   * put its beats on the other's. 'tempo': only the speed could be matched, because
+   * one of the songs has no beat steady enough to line up.
+   */
+  sync(side: Side): 'beat' | 'tempo' | false {
     const deck = this.decks[side];
-    const target = this.tempo(side === 0 ? 1 : 0);
+    const target = this.targetTempo(side);
     if (!deck.track?.bpm || !target) return false;
     const rpm = deck.rpm === 45 ? 1.35 : 1;
-    this.setPitch(side, (target / (deck.track.bpm * rpm) - 1) * 100);
-    return Math.abs((this.tempo(side) ?? 0) - target) < 0.05;
+    const pitch = (target / (deck.track.bpm * rpm) - 1) * 100;
+    if (Math.abs(pitch) > 16) return false; // out of reach: leave the deck as it is
+    this.setPitch(side, pitch);
+    if (!this.decks.every(d => d.track?.beats?.steady)) return 'tempo';
+    this.locked = true;
+    if (deck.playing) this.align(side);
+    return 'beat';
+  }
+
+  /**
+   * move a deck by less than a beat so its beats fall on the other deck's. The jump
+   * is set a moment ahead on the audio clock: the page itself only hears where the
+   * decks are every 20 ms or so. Returns false when there is nothing to line up with.
+   */
+  private align(side: Side, starting = false) {
+    const deck = this.decks[side];
+    const other = this.decks[side === 0 ? 1 : 0];
+    const mine = deck.track?.beats, theirs = other.track?.beats;
+    if (!this.context || !other.playing || !mine?.steady || !theirs?.steady || !this.synced(side)) return false;
+    const speed = this.speed(side), otherSpeed = this.speed(side === 0 ? 1 : 0);
+    // the other deck is being scratched or is still coming up to speed
+    if (Math.abs(other.rate - otherSpeed) > 0.01) return false;
+    const at = this.context.currentTime + 0.05;
+    const here = starting ? deck.time : deck.time + (at - deck.timeAt) * speed;
+    const there = other.time + (at - other.timeAt) * otherSpeed;
+    // when a kick doesn't say which pulse is the beat, meet on the half beat:
+    // no flams, and no jump further than needed on a guess
+    const beat = 60 / Math.max(this.tempo(side)!, this.tempo(side === 0 ? 1 : 0)!);
+    const unit = mine.kick && theirs.kick ? beat : beat / 2;
+    const off = (there - theirs.first) / otherSpeed - (here - mine.first) / speed;
+    const step = unit * speed;
+    let position = here + (off / unit - Math.round(off / unit)) * step;
+    const from = deck.loop ? deck.loopIn! : 0;
+    const to = deck.loop ? deck.loopOut! : deck.duration;
+    if (position < from) position += step;
+    else if (position >= to) position -= step;
+    this.send(deck, 'align', { at, position });
+    return true;
   }
 
   /** a loop of n beats from here (4 beats = 1 bar); the same length again turns it off */

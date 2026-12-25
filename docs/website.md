@@ -59,6 +59,8 @@ Then refresh the sound data (each only does files it hasn't seen yet):
 npm run analyse    # spectrogram, energy balance, loudness… (src/data/analysis.json)
 npm run peaks      # fine waveform, 4 values a second (src/data/peaks-hd.json)
 npm run spectro    # fine spectrogram, 2 slices a second (src/data/spectro-hd.json)
+npm run grid       # tempo and beat grid (src/data/grid.json)
+npm run beats      # where the kick falls, for the booth's sync; needs grid (src/data/beats.json)
 ```
 
 ### One song on two records
