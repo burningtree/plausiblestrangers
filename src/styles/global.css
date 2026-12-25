@@ -5052,6 +5052,25 @@ a.wordmark:hover {
 .player.is-booth .player-close {
   display: none;
 }
+/* autoplay switch: lit when on, faint and struck through when off */
+[data-player='autoplay'] {
+  position: relative;
+}
+.player-skip [data-player='autoplay'][aria-pressed='false'] {
+  color: var(--mute);
+}
+[data-player='autoplay'][aria-pressed='false']::after {
+  content: '';
+  position: absolute;
+  width: 1.35rem;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+.player.is-booth [data-player='autoplay'],
+.player.is-empty [data-player='autoplay'] {
+  display: none;
+}
 @media (max-width: 48rem) {
   .masthead .player-row {
     grid-template-columns: auto minmax(0, 1fr) auto auto;

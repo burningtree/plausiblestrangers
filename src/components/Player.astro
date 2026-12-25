@@ -43,6 +43,7 @@ import Icon from './Icon.astro';
         <button type="button" data-player="cast" hidden aria-label="play on another device" title="cast">
           <Icon name="chromecast" class="cast-idle" /><Icon name="chromecast-active" class="cast-on" /><Icon name="airplay" class="cast-airplay" />
         </button>
+        <button type="button" data-player="autoplay" aria-pressed="true" aria-label="autoplay" title="autoplay: on"><Icon name="infinite" /></button>
         <button type="button" data-viz-open aria-label="open visualiser (v)" title="visualise (v)"><Icon name="sine-wave" /><span class="pbtn-label">viz</span></button>
       </span>
       <button type="button" class="player-close" data-player="close" aria-label="close the player" title="close"><Icon name="xmark" /></button>
@@ -149,6 +150,52 @@ import Icon from './Icon.astro';
       if (next) void booth.load(booth.active, next, { play: true });
     } else if (queue[index + d]) load(queue, index + d);
   };
+
+  // ---- autoplay: when the last song in the queue ends, carry on with a random other
+  // one. It joins the end of the queue, so "previous" still goes back.
+  const AUTOPLAY = 'ps:autoplay';
+  const autoplayBtn = $<HTMLButtonElement>('[data-player="autoplay"]');
+  let autoplay = true;
+  try {
+    autoplay = localStorage.getItem(AUTOPLAY) !== 'off';
+  } catch {}
+  function showAutoplay() {
+    autoplayBtn.setAttribute('aria-pressed', String(autoplay));
+    autoplayBtn.title = `autoplay: ${autoplay ? 'on, a random song follows the last one' : 'off'}`;
+  }
+  function toggleAutoplay() {
+    autoplay = !autoplay;
+    try {
+      localStorage.setItem(AUTOPLAY, autoplay ? 'on' : 'off');
+    } catch {}
+    showAutoplay();
+  }
+  showAutoplay();
+
+  let everySong: Promise<Item[]> | undefined;
+  const songs = () => (everySong ??= fetch('/search.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    })
+    .then((d) => (Object.values(d.queues) as Item[][]).flat())
+    .catch(() => {
+      everySong = undefined; // try again next time
+      return [];
+    }));
+
+  async function playAnother() {
+    const ended = queue[index];
+    const all = await songs();
+    // something else was started, or autoplay was turned off, in the meantime
+    if (!autoplay || activeBooth() || queue[index] !== ended || !audio.paused) return;
+    const heard = new Set(queue.map((t) => t.src));
+    const others = [...new Map(all.map((t) => [t.src, t])).values()].filter((t) => t.src !== ended.src);
+    const fresh = others.filter((t) => !heard.has(t.src));
+    const pool = fresh.length ? fresh : others;
+    const next = pool[Math.floor(Math.random() * pool.length)];
+    if (next) load([...queue, next], queue.length);
+  }
 
   // ---- waveform made of type
   function drawWave(el: HTMLElement, force = false) {
@@ -946,6 +993,7 @@ import Icon from './Icon.astro';
     if (action === 'pattern') cycleMode();
     if (action === 'mute') toggleMute();
     if (action === 'cast') castPrompt();
+    if (action === 'autoplay') toggleAutoplay();
     if (action === 'close') close();
   });
 
@@ -991,13 +1039,18 @@ import Icon from './Icon.astro';
     save(true);
   });
   audio.addEventListener('seeked', progress);
-  audio.addEventListener('timeupdate', () => save());
+  audio.addEventListener('timeupdate', () => {
+    save();
+    // have the song list ready, so the next one follows without a gap
+    if (autoplay && !activeBooth() && !queue[index + 1] && audio.duration - audio.currentTime < 20) void songs();
+  });
   audio.addEventListener('ended', () => {
     if (activeBooth()) return;
     if (queue[index + 1]) load(queue, index + 1);
     else {
       transport.currentTime = 0;
       sync();
+      if (autoplay) void playAnother();
     }
   });
   audio.addEventListener('error', () => {
